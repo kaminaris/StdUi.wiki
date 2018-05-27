@@ -25,3 +25,26 @@ Creates a advanced scrolling table that is perfect for tabular data.
 
 **Returns:**
 * `object`
+
+## Column definition
+
+Columns definition (parameter `cols`) is basically an array of objects. Each object is a column definition as follows:
+
+```lua
+{
+	name         = 'Item', -- Header text
+	width        = 32, -- Width of a column
+	align        = 'LEFT', -- Align of text in cell (it does NOT affect header text alignment)
+	index        = 'icon', -- Data index of cell
+	format       = 'icon', -- Format of data - explained below 
+	sortable	 = false, -- If this is set to false, column is not sortable
+	events		 = { -- Events that are set to each cell in this column, explained below
+		OnEnter = function(rowFrame, cellFrame, data, cols, row, realRow, column, table, button, ...)
+			-- event handler
+		end,
+		onLeave = function(rowFrame, cellFrame, data, cols, row, realRow, column, table, button, ...)
+			-- event handler
+		end
+	},
+},
+```
