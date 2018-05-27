@@ -24,7 +24,7 @@ Creates a advanced scrolling table that is perfect for tabular data.
 * `highlight` (optional) **Color** - Color which should be used as highlight in format `{r = 1, g = 1, b = 1, a = 1,}`
 
 **Returns:**
-* `object`
+* `ScrollTable`
 
 ## Column definition
 
@@ -36,8 +36,8 @@ Columns definition (parameter `cols`) is basically an array of objects. Each obj
 	width        = 32, -- Width of a column
 	align        = 'LEFT', -- Align of text in cell (it does NOT affect header text alignment)
 	index        = 'icon', -- Data index of cell
-	format       = 'icon', -- Format of data - explained below 
-	sortable     = false, -- If this is set to false, column is not sortable
+	format       = 'icon', -- Defines how ScrollTable should display cells in this column - explained below 
+	sortable     = false, -- If this is set to false, column will not be sortable
 	events	     = { -- Events that are set to each cell in this column, explained below
 		OnEnter = function(rowFrame, cellFrame, data, cols, row, realRow, column, table, button, ...)
 			-- event handler
@@ -49,7 +49,7 @@ Columns definition (parameter `cols`) is basically an array of objects. Each obj
 },
 ```
 
-## Data format
+## Table data format
 
 This widget as opposed to [LibScrollingTable](https://www.wowace.com/projects/lib-st) supports only one but very flexible data format. Basically each row is table that can have any data in it. You decide which of them are being displayed by defining `index` (Data index of cell). Example data format:
 
@@ -95,3 +95,14 @@ Handlers are NOT limited to `OnEnter`, `OnLeave`, `OnClick`. It can be anything 
 * PostClick
 * PreClick
 
+Keep in mind that setting `OnEnter`, `OnLeave`, `OnClick` on cell events or `OnClick` on header events **will override default handlers**.
+
+## Column data format
+
+Column data format defines how each cell in particular column is being displayed. So far supported types are:
+
+* `'text'` - cell will be displayed and sorted as string
+* `'number'` - cell will be displayed and sorted as number
+* `'money'` - cell will be displayed as colored money string and sorted as number
+* `'icon'` - cell will be displayed as texture and sorted as string
+* `function` - cell will execute a custom function that was provided in column definition
