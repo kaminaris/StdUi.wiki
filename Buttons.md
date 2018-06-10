@@ -115,4 +115,4 @@ StdUi:AutoPosition(window);
 ```
 
 Result:  
-![](https://imgur.com/0683ffa2-0f4c-465a-988f-a19f80681a1a)
+![](https://i.imgur.com/QlHCDjF.gif)
