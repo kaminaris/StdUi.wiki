@@ -72,7 +72,7 @@ StdUi:SquareButton(parent, width, height, icon)
 
 **Description:**
 
-Button with icon from this texture:
+Button with icon from this texture:  
 ![](https://raw.githubusercontent.com/Gethe/wow-ui-textures/live/Buttons/SquareButtonTextures.PNG)
 
 **Arguments:**
