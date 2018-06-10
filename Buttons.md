@@ -98,3 +98,20 @@ Button with icon from this texture:
 ```lua
 local button = StdUi:SquareButton(window, 20, 20, 'DOWN');
 ```
+
+## Demo
+
+```lua
+local StdUi = LibStub('StdUi');
+
+local window = StdUi:Window(nil, 'test', 400, 300);
+window:SetPoint('CENTER', 0, 0);
+
+local hb = StdUi:HighlightButton(window, 200, 20, 'Highlight');
+local b = StdUi:Button(window, 200, 20, 'Normal Button');
+local sb = StdUi:SquareButton(window, 20, 20, 'DELETE');
+
+StdUi:AutoPosition(window);```
+
+Result:
+![](https://i.imgur.com/1qovJMC.png)
