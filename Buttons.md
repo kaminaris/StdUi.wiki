@@ -1,6 +1,4 @@
 
-# Buttons
-
 StdUi has few buttons that you can use:
 
 * [Highlight Button](https://github.com/kaminaris/StdUi/wiki/Buttons#highlight-button)
