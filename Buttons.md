@@ -114,5 +114,5 @@ local sb = StdUi:SquareButton(window, 20, 20, 'DELETE');
 StdUi:AutoPosition(window);
 ```
 
-Result:
-![](https://i.imgur.com/1qovJMC.png)
+Result:  
+![](blob:https://imgur.com/0683ffa2-0f4c-465a-988f-a19f80681a1a)
