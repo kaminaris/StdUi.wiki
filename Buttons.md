@@ -1,7 +1,11 @@
 
 # Buttons
 
-Documentation of [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) functions that comes in handy when creating lables, text
+StdUi has few buttons that you can use:
+
+* Highlight Button
+* Button
+* Square Button
 
 ## Highlight Button
 ```lua
@@ -30,4 +34,69 @@ This is the simplest implementation of [Button](http://wowwiki.wikia.com/wiki/XM
 
 ```lua
 local button = StdUi:HighlightButton(window, 200, 20, 'Button Text');
+```
+
+## Button
+```lua
+StdUi:Button(parent, width, height, text)
+```
+
+**Description:**
+
+This widget is the very similar to Highlight Button except it has proper backdrop.
+
+**Arguments:**
+* `parent` **Frame** - object that should be a parent of font string
+* `width` **number** (Optional) - Width of the button
+* `height` **number** (Optional) - Height of the button
+* `text` **string** (Optional) - String that should be on button
+
+**Returns:**
+* [`Button`](http://wowwiki.wikia.com/wiki/XML/Button)
+
+**Named children:**
+
+* `button.text` - **FontString** - font string that is used as button text
+* `button.highlightTexture` - **Texture** - Texture that is used
+
+**Example:**
+
+```lua
+local button = StdUi:Button(window, 200, 20, 'Button Text');
+```
+
+## Square Button
+```lua
+StdUi:SquareButton(parent, width, height, icon)
+```
+
+**Description:**
+
+Button with icon from this texture:
+![](https://raw.githubusercontent.com/Gethe/wow-ui-textures/live/Buttons/SquareButtonTextures.PNG)
+
+**Arguments:**
+* `parent` **Frame** - object that should be a parent of font string
+* `width` **number** (Optional) - Width of the button
+* `height` **number** (Optional) - Height of the button
+* `icon` **string** (Optional) - Which icon should be used, allowed:
+** `'UP'` - Up arrow
+** `'DOWN'` - Down arrow
+** `'LEFT'` - Left arrow
+** `'RIGHT'` - Right arrow
+** `'DELETE'` - Delete icon
+
+**Returns:**
+* [`Button`](http://wowwiki.wikia.com/wiki/XML/Button)
+
+**Named children:**
+
+* `button.icon` - **Texture** - Texture of icon
+* `button.iconDisabled` - **Texture** - Texture of icon when button is disabled
+* `button.highlightTexture` - **Texture** - Texture that is used
+
+**Example:**
+
+```lua
+local button = StdUi:SquareButton(window, 20, 20, 'DOWN');
 ```
