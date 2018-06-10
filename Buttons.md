@@ -9,6 +9,7 @@ StdUi has few buttons that you can use:
 ```lua
 StdUi:HighlightButton(parent, width, height, text)
 ```
+![](https://i.imgur.com/XbsjJq6.png)
 
 **Description:**
 
@@ -38,6 +39,7 @@ local button = StdUi:HighlightButton(window, 200, 20, 'Button Text');
 ```lua
 StdUi:Button(parent, width, height, text)
 ```
+![](https://i.imgur.com/evLldFA.png)
 
 **Description:**
 
@@ -67,6 +69,7 @@ local button = StdUi:Button(window, 200, 20, 'Button Text');
 ```lua
 StdUi:SquareButton(parent, width, height, icon)
 ```
+![](https://i.imgur.com/42QD0Ny.png)
 
 **Description:**
 
