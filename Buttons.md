@@ -3,9 +3,9 @@
 
 StdUi has few buttons that you can use:
 
-* Highlight Button
-* Button
-* Square Button
+* [Highlight Button](https://github.com/kaminaris/StdUi/wiki/Buttons#highlight-button)
+* [Button](https://github.com/kaminaris/StdUi/wiki/Buttons#button)
+* [Square Button](https://github.com/kaminaris/StdUi/wiki/Buttons#square-button)
 
 ## Highlight Button
 ```lua
