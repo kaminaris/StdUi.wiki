@@ -128,10 +128,10 @@ Inherited methods:
 * [`RegisterForClicks('clickType'[,'clickType'...])`](http://wowwiki.wikia.com/wiki/API_Button_RegisterForClicks) - Specify which mouse button up/down actions cause receive an OnClick notification.
 * `SetButtonState('state'[, lock])` - Set the state of the Button ('PUSHED', 'NORMAL') and whether it is locked.
 * `SetDisabledFontObject([font])` - Set the font object for settings when disabled (added 1.10)
-* `SetDisabledTexture(texture or "texturePath")` - Set the disabled texture for the Button (updated in 1.10)
-* [`SetFont("font", size[,"flags"])`](http://wowwiki.wikia.com/wiki/API_Button_SetFont) - Set the font to use for display.
+* `SetDisabledTexture(texture or 'texturePath')` - Set the disabled texture for the Button (updated in 1.10)
+* [`SetFont('font', size[,'flags'])`](http://wowwiki.wikia.com/wiki/API_Button_SetFont) - Set the font to use for display.
 * `SetFontString(fontString)` - Set the button's label FontString (added 1.11)
-* `SetFormattedText("formatstring"[, ...])` - Set the formatted text label for the Button. (added 2.3)
+* `SetFormattedText('formatstring'[, ...])` - Set the formatted text label for the Button. (added 2.3)
 * `SetHighlightFontObject([font])` - Set the font object for settings when highlighted (added 1.10)
 * `SetHighlightTexture(texture or 'texturePath'[, alphaMode])` - Set the highlight texture for the Button (updated in 1.10)
 * [`SetNormalTexture(texture or 'texturePath')`](http://wowwiki.wikia.com/wiki/API_Button_SetNormalTexture) - Set the normal texture for the Button (updated in 1.10)
