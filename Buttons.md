@@ -80,11 +80,11 @@ Button with icon from this texture:
 * `width` **number** (Optional) - Width of the button
 * `height` **number** (Optional) - Height of the button
 * `icon` **string** (Optional) - Which icon should be used, allowed:
-** `'UP'` - Up arrow
-** `'DOWN'` - Down arrow
-** `'LEFT'` - Left arrow
-** `'RIGHT'` - Right arrow
-** `'DELETE'` - Delete icon
+    * `'UP'` - Up arrow
+    * `'DOWN'` - Down arrow
+    * `'LEFT'` - Left arrow
+    * `'RIGHT'` - Right arrow
+    * `'DELETE'` - Delete icon
 
 **Returns:**
 * [`Button`](http://wowwiki.wikia.com/wiki/XML/Button)
