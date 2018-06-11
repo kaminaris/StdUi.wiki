@@ -1,11 +1,11 @@
 There are few basic widgets you can use:
 
-* [Frame](https://github.com/kaminaris/StdUi/wiki/Buttons#highlight-button)
-* [Panel](https://github.com/kaminaris/StdUi/wiki/Buttons#button)
-* [Panel With Label](https://github.com/kaminaris/StdUi/wiki/Buttons#square-button)
-* [Panel With Title](https://github.com/kaminaris/StdUi/wiki/Buttons#square-button)
-* [Texture](https://github.com/kaminaris/StdUi/wiki/Buttons#square-button)
-* [Arrow Texture](https://github.com/kaminaris/StdUi/wiki/Buttons#square-button)
+* [Frame](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#frame)
+* [Panel](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#panel)
+* [Panel With Label](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#panel-with-label)
+* [Panel With Title](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#panel-with-title)
+* [Texture](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#texture)
+* [Arrow Texture](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#arrow-texture)
 
 ## Frame
 ```lua
@@ -115,4 +115,56 @@ Panel that has title bar on the top of it. Title bar is anchored above the actua
 
 ```lua
 local panel = StdUi:PanelWithTitle(UIParent, 200, 100, 'Title bar', 200, 32);
+```
+
+## Texture
+```lua
+StdUi:Texture(parent, width, height, texture)
+```
+
+**Description:**
+
+This is the simplest implementation of [Texture](http://wowwiki.wikia.com/wiki/XML/Texture) object.
+
+**Arguments:**
+* `parent` **Frame** - object that should be a parent
+* `width` **number** (Optional) - Width of the texture
+* `height` **number** (Optional) - Height of the texture
+* `texture` **string** (Optional) - Texture path
+
+**Returns:**
+* [`Texture`](http://wowwiki.wikia.com/wiki/XML/Texture)
+
+**Example:**
+
+```lua
+local tex = StdUi:Texture(panel, 50, 50, [[Interface\Buttons\SquareButtonTextures]]);
+```
+
+
+## Arrow Texture
+```lua
+StdUi:ArrowTexture(parent, direction)
+```
+
+**Description:**
+
+[Texture](http://wowwiki.wikia.com/wiki/XML/Texture) object with static size (16 x 8) that uses `Interface\Buttons\Arrow-Up-Down`:  
+![](https://raw.githubusercontent.com/Gethe/wow-ui-textures/live/Buttons/Arrow-Up-Down.PNG)
+
+Note: It is used in scroll bars.
+
+**Arguments:**
+* `parent` **Frame** - object that should be a parent
+* `direction` **string** (Optional) - Direction of arrow:
+    * `'UP'` - Arrow up
+    * `'DOWN'` (Default) - Arrow down
+
+**Returns:**
+* [`Texture`](http://wowwiki.wikia.com/wiki/XML/Texture)
+
+**Example:**
+
+```lua
+local tex = StdUi:ArrowTexture(panel, 'UP');
 ```
