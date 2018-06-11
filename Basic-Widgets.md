@@ -1,4 +1,14 @@
-There are few basic widgets you can use:
+## What is widget?
+
+Widget in StdUi is a simple table that may (but not must) inherit from blizzard UI objects. Simplest widget possible may look like this:
+
+```lua
+{
+    isWidget = true
+}
+```
+
+## Basic Widgets:
 
 * [Frame](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#frame)
 * [Panel](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets#panel)
@@ -124,7 +134,7 @@ StdUi:Texture(parent, width, height, texture)
 
 **Description:**
 
-This is the simplest implementation of [Texture](http://wowwiki.wikia.com/wiki/XML/Texture) object.
+This is the simplest implementation of [Texture](http://wowwiki.wikia.com/wiki/XML/Texture) object. By default, textures are drawn on `'ARTWORK'` layer.
 
 **Arguments:**
 * `parent` **Frame** - object that should be a parent
@@ -169,6 +179,7 @@ Note: It is used in scroll bars.
 local tex = StdUi:ArrowTexture(panel, 'UP');
 ```
 
+
 # Frame/Panel Methods:
 
 All StdUi widgets has custom functions added:
@@ -178,3 +189,9 @@ All StdUi widgets has custom functions added:
 
 In addition, all widgets are `Frame` objects so they inherit all default blizzard methods. Reference can be found:  
 [**Here**](https://github.com/kaminaris/StdUi/wiki/Frame-Methods)
+
+# Texture Methods:
+
+Textures initially are not marked as widgets because they lack ability to have children however they can be marked as widget (if you plan to use `AutoPosition`).
+
+StdUi **does not** add any custom methods to `Texture` objects. Texture method reference can be found: [**Here**](https://github.com/kaminaris/StdUi/wiki/Texture-Methods)
