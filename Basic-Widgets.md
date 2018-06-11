@@ -168,3 +168,13 @@ Note: It is used in scroll bars.
 ```lua
 local tex = StdUi:ArrowTexture(panel, 'UP');
 ```
+
+# Frame/Panel Methods:
+
+All StdUi widgets has custom functions added:
+
+* `GetChildrenWidgets()` - Returns table of children widgets.
+* `SetFullWidth(flag)` - Marks widget for full width when used in auto positioning/layout (true/false).
+
+In addition, all widgets are `Frame` objects so they inherit all default blizzard methods. Reference can be found:  
+[**Here**](https://github.com/kaminaris/StdUi/wiki/Frame-Methods)
