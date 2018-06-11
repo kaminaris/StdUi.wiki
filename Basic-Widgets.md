@@ -192,6 +192,10 @@ In addition, all widgets are `Frame` objects so they inherit all default blizzar
 
 # Texture Methods:
 
-Textures initially are not marked as widgets because they lack ability to have children however they can be marked as widget (if you plan to use `AutoPosition`).
+Textures initially are not marked as widgets because they lack ability to have children however they can be marked as widget (if you plan to use `AutoPosition`). You can do it by:
+
+```lua
+texture.isWidget = true;
+```
 
 StdUi **does not** add any custom methods to `Texture` objects. Texture method reference can be found: [**Here**](https://github.com/kaminaris/StdUi/wiki/Texture-Methods)
