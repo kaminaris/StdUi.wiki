@@ -5,6 +5,7 @@ You have 2 options here:
 1. Mix StdUi with blizzard code. There is absolutely no problem with that. For example:
 ```lua
 local window = StdUi:Window(UIParent, 'Title', 300, 300);
+window:SetPoint('CENTER');
 
 local button = CreateFrame('Button', nil, window, 'UIPanelButtonTemplate'); -- window as parent
 button:SetSize(80 ,22);
@@ -41,14 +42,15 @@ end);
 `RegisterWidget` will return `true` if registering widget succeeds and `false` if it already exists within `StdUi` namespace. And use it:
 ```lua
 local window = StdUi:Window(UIParent, 'Title', 300, 300);
+window:SetPoint('CENTER');
 
-local nflat = StdUi:MyPanelButton(window, 100, 20, 'NOT flat button'); -- window as parent
+local nflat = StdUi:MyPanelButton(window, 150, 20, 'NOT flat button');
 nflat:SetPoint('CENTER');
 
-local nflat2 = StdUi:MyPanelButton(window, 100, 20, 'NOT flat button 2'); -- window as parent
+local nflat2 = StdUi:MyPanelButton(window, 150, 20, 'NOT flat button 2');
 StdUi:GlueBelow(nflat2, nflat);
 
-local nflat3 = StdUi:MyPanelButton(window, 100, 20, 'NOT flat button 3'); -- window as parent
+local nflat3 = StdUi:MyPanelButton(window, 150, 20, 'NOT flat button 3');
 StdUi:GlueBelow(nflat3, nflat2);
 ```
 ![](https://i.imgur.com/C3RcvFh.png)
