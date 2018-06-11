@@ -2,7 +2,10 @@ Don't like flat buttons? Have idea for a custom widget? No problem!
 
 You have 2 options here:
 
-1. Mix StdUi with blizzard code. There is absolutely no problem with that. For example:
+## 1. Mix StdUi with blizzard code.
+
+ There is absolutely no problem with that. For example:
+
 ```lua
 local window = StdUi:Window(UIParent, 'Title', 300, 300);
 window:SetPoint('CENTER');
@@ -23,15 +26,21 @@ end);
 ```
 ![](https://i.imgur.com/QkdNeDK.png)
 
-2. Register reusable widget  
+## 2. Register reusable widget  
+
 StdUi provides a way to register your own widgets in `StdUi` namespace. However keep in mind that overriding widgets is not possible. So either make sure to prefix your widget names or create new `StdUi` instance like this:
+
 ```lua
-local MyStdUi = LibStub('StdUi'):NewInstance();
+local StdUi = LibStub('StdUi'):NewInstance();
 ```
+
 Now create your widget
+
 ```lua
-StdUi:RegisterWidget('MyPanelButton', function(self, parent, width, height, text)
-    local button = CreateFrame('Button', nil, parent, 'UIPanelButtonTemplate'); -- window as parent
+-- self must be first argument
+-- self is current instance of StdUi
+StdUi:RegisterWidget('MyPanelButton', function(self, parent, width, height, text) 
+    local button = CreateFrame('Button', nil, parent, 'UIPanelButtonTemplate');
     self:InitWidget(button);
     self:SetObjSize(button, width, height);
     -- your other code
@@ -39,11 +48,14 @@ StdUi:RegisterWidget('MyPanelButton', function(self, parent, width, height, text
     return button;
 end);
 ```
+
 `RegisterWidget` will return `true` if registering widget succeeds and `false` if it already exists within `StdUi` namespace. And use it:
+
 ```lua
 local window = StdUi:Window(UIParent, 'Title', 300, 300);
 window:SetPoint('CENTER');
 
+-- when you use your widget in OOP way (:), you should not provide self argument
 local nflat = StdUi:MyPanelButton(window, 150, 20, 'NOT flat button');
 nflat:SetPoint('CENTER');
 
