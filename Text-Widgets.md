@@ -1,3 +1,4 @@
+# Component stability: **Beta**
 
 # Text widgets
 

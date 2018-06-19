@@ -36,4 +36,5 @@
 
 1. [Custom Widgets](https://github.com/kaminaris/StdUi/wiki/Your-Custom-Widgets)
 2. [Frame Methods](https://github.com/kaminaris/StdUi/wiki/Frame-Methods)
-2. [Frame Methods](https://github.com/kaminaris/StdUi/wiki/Frame-Script-Handlers)
+2. [Texture Methods](https://github.com/kaminaris/StdUi/wiki/Texture-Methods)
+2. [Frame Script Handlers](https://github.com/kaminaris/StdUi/wiki/Frame-Script-Handlers)

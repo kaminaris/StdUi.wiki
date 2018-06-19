@@ -1,3 +1,5 @@
+# Component stability: **Beta**
+
 ## Dropdown
 ```lua
 StdUi:Dropdown(parent, width, height, options, value)

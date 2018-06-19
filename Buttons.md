@@ -1,3 +1,4 @@
+# Component stability: **Beta**
 
 StdUi has few buttons that you can use:
 

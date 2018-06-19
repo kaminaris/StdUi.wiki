@@ -1,3 +1,5 @@
+# Component stability: **Beta**
+
 ## Checkbox
 ```lua
 StdUi:Checkbox(parent, text, width, height)

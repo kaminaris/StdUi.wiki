@@ -1,10 +1,14 @@
 ## What is StdUi
 
-StdUi stands for **St**an**d**ard**Ui**. Which means this library is a provides a factory for default blizzard UI objects such as `Button`, `FontString`, `EditBox`. 
+StdUi stands for **St**an**d**ard**Ui**. Which means this library is a provides a 
+factory for default blizzard UI objects such as `Button`, `FontString`, `EditBox`.
+
+StdUi **does not create proxy objects** except for complex widgets such as `ScrollTable`.
 
 ### Mission
 
-Library aims to be alternative to AceGUI that does not have a fixed layout nor forces you to do layout functions. In addition, it produces widgets similar to the looks of ElvUI.
+Library aims to be alternative to AceGUI that does not have a fixed layout nor forces 
+you to do layout functions. In addition, it produces widgets similar to the looks of ElvUI.
 
 ### Quick Start
 
@@ -20,6 +24,8 @@ Then you can use StdUi in your `lua` files:
 ```lua
 local StdUi = LibStub('StdUi');
 ```
+
+**You do not need to include all widgets** if you plan to use only some of them.
 
 ### Customization
 

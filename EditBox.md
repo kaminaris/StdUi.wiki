@@ -1,3 +1,4 @@
+# Component stability: **Beta**
 
 StdUi has few editboxes that you can use:
 

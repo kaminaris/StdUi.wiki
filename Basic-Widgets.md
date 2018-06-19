@@ -1,3 +1,5 @@
+# Component stability: **Beta**
+
 ## What is widget?
 
 Widget in StdUi is a simple table that may (but not must) inherit from blizzard UI objects. Simplest widget possible may look like this:
