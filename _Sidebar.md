@@ -7,3 +7,6 @@
 7. [Checkbox](https://github.com/kaminaris/StdUi/wiki/Checkbox)
 8. [Progress Bar](https://github.com/kaminaris/StdUi/wiki/Progress-Bar)
 9. [Scroll Frames](https://github.com/kaminaris/StdUi/wiki/Scroll-Frames)
+10. [Scroll Table](https://github.com/kaminaris/StdUi/wiki/Scroll-Table)
+    1. [Basic Methods](https://github.com/kaminaris/StdUi/wiki/Scroll-Table---Basic-Methods)
+    1. [Sorting Methods](https://github.com/kaminaris/StdUi/wiki/Scroll-Table---Sorting-Methods)
