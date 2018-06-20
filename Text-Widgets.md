@@ -2,21 +2,31 @@
 
 # Text widgets
 
-Documentation of [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) functions that comes in handy when creating lables, text
+Documentation of [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) 
+functions that comes in handy when creating lables. You have 2 actual widgets here:
 
-## Simple text
+* [FontString](https://github.com/kaminaris/StdUi/wiki/Text-Widgets#font-string)
+* [Label](https://github.com/kaminaris/StdUi/wiki/Text-Widgets#label)
+
+Additionally this component provides a way to add labels to existing `Frame`:
+
+* [Add Label](https://github.com/kaminaris/StdUi/wiki/Text-Widgets#add-label)
+
+## Font String
 ```lua
 StdUi:FontString(parent, text, inherit)
 ```
 
 **Description:**
 
-Creates a simple [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) object that has set font, font size, effects according to `StdUi` configuration. Additionaly it is justified vertically to left and horizontally to middle.
+Creates a simple [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) object that has set
+font, font size, effects according to `StdUi` configuration. Additionaly it is justified 
+vertically to left and horizontally to middle.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent of font string
+* `parent` **Frame** - Object that should be a parent of font string
 * `text` **string** - Text that should be visible
-* `inherit` **FontString** - object that should be used as template
+* `inherit` **FontString** - Object that should be used as template
 
 **Returns:**
 * [`FontString`](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString)
@@ -24,5 +34,85 @@ Creates a simple [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString)
 **Example:**
 
 ```lua
-local text = self:FontString(frame, 'Some text');
+local text = StdUi:FontString(frame, 'Some text');
+```
+
+## Label
+```lua
+StdUi:Label(parent, text, size, inherit, width, height)
+```
+
+**Description:**
+
+Creates a simple [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString), but with additional 
+arguments provides one-liner for changing font size, and `FontString` width/height. It may also `inherit`
+from existing fonts. It has color set according to `StdUi` configuration.
+
+**Arguments:**
+* `parent` **Frame** - Object that should be a parent of font string
+* `text` **string** - Text that should be visible
+* `size` **number** - Font size
+* `inherit` **FontString** - Object that should be used as template
+* `width` **number** - Custom width to clip/expand FontString
+* `height` **number** - Custom height to clip/expand FontString
+
+**Returns:**
+* [`FontString`](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString)
+
+**Example:**
+
+```lua
+local label = StdUi:Label(frame, 'Some text', 14);
+```
+
+
+## Add Label
+```lua
+StdUi:AddLabel(parent, object, text, labelPosition, labelWidth)
+```
+
+**Description:**
+
+Appends label to provided object. Label is then accessible by `object.label`. This is important because
+some of the widgets has `disabled` state. `StdUi` hooks on `Enable` and `Disable` and changes not 
+only the widget itself by also a label. 
+
+**Arguments:**
+* `parent` **Frame** - Object that should be a parent of font string
+* `object` **Frame** - Object that is related to (it creates named children `object.label`)
+* `text` **string** - Text that should be visible
+* `labelPosition` **string** - Can be one of
+    * `'TOP'` - Label will be placed above the `object`
+    * `'LEFT'` - Label will be placed before the `object`
+    * `'RIGHT'` - Label will be placed after the `object`
+* `labelWidth` **number** (Optional) - custom font string width
+
+**Returns:**
+* [`FontString`](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString)
+
+**Example:**
+
+```lua
+local editBox = StdUi:EditBox(window, 100, 24);
+local label = StdUi:AddLabel(window, editBox, 'EditBox Label', 'TOP');
+```
+
+## Demo:
+
+```lua
+local StdUi = LibStub('StdUi');
+
+
+local window = StdUi:Window(UIParent, 'Title', 400, 400);
+window:SetPoint('CENTER');
+
+local eb1 = StdUi:SimpleEditBox(window, 100, 24);
+eb1:SetPoint('CENTER');
+StdUi:AddLabel(window, eb1, 'Simple Label', 'TOP');
+
+local eb2 = StdUi:SimpleEditBox(window, 100, 24);
+StdUi:GlueBelow(eb2, eb1, 0, -30);
+StdUi:AddLabel(window, eb2, 'Simple Label', 'TOP');
+
+eb2:Disable();
 ```
