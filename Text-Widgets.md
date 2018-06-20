@@ -112,7 +112,7 @@ StdUi:AddLabel(window, eb1, 'Simple Label', 'TOP');
 
 local eb2 = StdUi:SimpleEditBox(window, 100, 24);
 StdUi:GlueBelow(eb2, eb1, 0, -30);
-StdUi:AddLabel(window, eb2, 'Simple Label', 'TOP');
+StdUi:AddLabel(window, eb2, 'Simple Disabled', 'TOP');
 
 eb2:Disable();
 ```

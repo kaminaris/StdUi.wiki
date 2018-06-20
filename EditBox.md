@@ -2,12 +2,12 @@
 
 StdUi has few editboxes that you can use:
 
-* [Simple Edit Box](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#simple-edit-box)
-* [Search Edit Box](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#search-edit-box)
-* [Edit Box](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#edit-box)
-* [Numeric Box](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#numeric-box)
-* [Money Box](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#money-box)
-* [Multi Line Box](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#multi-line-box)
+* [Simple Edit Box](https://github.com/kaminaris/StdUi/wiki/EditBox#simple-edit-box)
+* [Search Edit Box](https://github.com/kaminaris/StdUi/wiki/EditBox#search-edit-box)
+* [Edit Box](https://github.com/kaminaris/StdUi/wiki/EditBox#edit-box)
+* [Numeric Box](https://github.com/kaminaris/StdUi/wiki/EditBox#numeric-box)
+* [Money Box](https://github.com/kaminaris/StdUi/wiki/EditBox#money-box)
+* [Multi Line Box](https://github.com/kaminaris/StdUi/wiki/EditBox#multi-line-box)
 
 ## Simple Edit Box
 ```lua

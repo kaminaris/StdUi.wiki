@@ -31,7 +31,7 @@ local columns = {
 * `width` - width of column
 * `align` (optional, Default: `'LEFT'`) Align of text in this column
 
-** Data format:**
+**Data format:**
 
 ```lua
 local data = {
