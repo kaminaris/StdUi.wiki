@@ -54,37 +54,47 @@ Because `optsFrame` is a `FauxScrollFrame` widget, please refer: [Here](https://
 
 ## Demo
 
+![](https://i.imgur.com/LsfA31k.gif)
+
 ```lua
 local StdUi = LibStub('StdUi');
 
-local window = StdUi:Window(UIParent, 'Title', 400, 400);
+
+local window = StdUi:Window(UIParent, 'Title', 300, 200);
 window:SetPoint('CENTER');
 
 local items = {
-   {text = 'test 1', value = 1},
-   {text = 'test 2', value = 2},
-   {text = 'test 3', value = 3},
-   {text = 'test 4', value = 4},
-   {text = 'test 5', value = 5},
-   {text = 'test 6', value = 6},
-   {text = 'test 7', value = 7},
+	{text = 'test 1', value = 1},
+	{text = 'test 2', value = 2},
+	{text = 'test 3', value = 3},
+	{text = 'test 4', value = 4},
+	{text = 'test 5', value = 5},
+	{text = 'test 6', value = 6},
+	{text = 'test 7', value = 7},
 };
 
 local dd = StdUi:Dropdown(window, 200, 20, items, 2);
 dd:SetPoint('CENTER');
 
 local items2 = {
-   {text = 'test 4', value = 'one'},
-   {text = 'test 2', value = 'two'},
-   {text = 'test 3', value = 'three'},
-   {text = 'test 4', value = 'four'},
+	{text = 'test 4', value = 'one'},
+	{text = 'test 2', value = 'two'},
+	{text = 'test 3', value = 'three'},
+	{text = 'test 4', value = 'four'},
 };
 
 local dd2 = StdUi:Dropdown(window, 200, 20, items2);
 dd2:SetValue(nil, '-- Please Select --');
 StdUi:GlueBelow(dd2, dd, 0, -20);
+
+local b = StdUi:Button(window, 60, 20, 'Random');
+StdUi:GlueTop(b, window, 0, -40);
+b:SetScript('OnClick', function()
+	local x = math.random(2, 20);
+	local opts = {};
+	for i = 1, x do
+		tinsert(opts, {text = 'test '.. i, value = i});
+	end
+	dd2:SetOptions(opts)
+end)
 ```
-
-Result:
-
-![](https://i.imgur.com/d36jBGL.gif)
