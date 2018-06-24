@@ -4,7 +4,7 @@
 
 ## Widgets
 
-2. [Basic Widgets](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets)
+1. [Basic Widgets](https://github.com/kaminaris/StdUi/wiki/Basic-Widgets)
 3. [Text Widgets](https://github.com/kaminaris/StdUi/wiki/Text-Widgets)
 4. [Buttons](https://github.com/kaminaris/StdUi/wiki/Buttons)
 5. [EditBox](https://github.com/kaminaris/StdUi/wiki/EditBox)

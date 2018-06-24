@@ -73,6 +73,8 @@ local col = {
         * `rowData` - *table* - Table with all row data
         * `columnData` - *table* - Table with all column data
 * `sortable` - *bool* (optional) - If you set this to false, column will not be sortable
+* `compareSort` - *function* (optional) - Custom sorting function for this column. 
+More about it in section below
 * `events` - *table* (optional) - table of custom events
 
 ## Table data format
@@ -129,6 +131,38 @@ by [`Button`](https://wow.gamepedia.com/Widget_handlers#Button). Possible event 
 Keep in mind that setting `OnEnter`, `OnLeave`, `OnClick` on cell events or `OnClick` on header 
 events **will override default handlers**. If you wish to prevent that behavior your event handler 
 function should return `true`.
+
+## Custom sort function
+
+If you decide to provide your own custom sorting function, it will be used to compare 2 rows in 
+sorting method. Original function looks like this:
+
+```lua
+CompareSort = function(self, rowA, rowB, sortBy)
+	local a = self:GetRow(rowA);
+	local b = self:GetRow(rowB);
+	local column = self.columns[sortBy];
+	local idx = column.index;
+
+	local direction = column.sort or column.defaultSort or 'asc';
+
+	if direction:lower() == 'asc' then
+		return a[idx] > b[idx];
+	else
+		return a[idx] < b[idx];
+	end
+end
+```
+
+So your function needs to return true if A row is higher than B row in ascending sort mode.
+And reverse in descending mode.
+
+**Arguments:**
+
+* `self` - *ScrollTable* - instance of scroll table.
+* `rowA` - *number* - index of row A to compare
+* `rowB` - *number* - index of row B to compare
+* `sortBy` - *number* - index of column that was sort requested (it will be always the same number)
 
 ## Demo:
 
