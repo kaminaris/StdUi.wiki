@@ -66,14 +66,19 @@ Other than that, `StatusBar` inherits from `Frame` so it has all event handlers 
 
 ## Demo
 
+**Click to play video:**
+
+[![](https://i.imgur.com/3Fnu26j.png)](https://a.uguu.se/XmjQyXB1Wy0d_2018-06-25_00-27-29.mp4)
+
 ```lua
 local StdUi = LibStub('StdUi');
 
-local window = StdUi:Window(UIParent, 'Title', 300, 300);
+
+local window = StdUi:Window(UIParent, 'Title', 300, 400);
 window:SetPoint('CENTER');
 
 local pb = StdUi:ProgressBar(window, 200, 20);
-StdUi:GlueTop(pb, window, 20, -20, 'LEFT');
+StdUi:GlueTop(pb, window, 20, -40, 'LEFT');
 pb:SetMinMaxValues(0, 1000);
 pb:SetValue(300);
 
@@ -98,9 +103,22 @@ local pb4 = StdUi:ProgressBar(window, 30, 200, true);
 StdUi:GlueAfter(pb4, pb3, 10, 0);
 pb4:SetMinMaxValues(0, 1000);
 pb4:SetValue(300);
-pb4:SetStatusBarColor(1, 0, 0, 0.6); --custom color (r, g, b, a)
+pb4:SetStatusBarColor(1,0,0,0.6) --custom color
+
+local t1 = 0;
+local val = pb3:GetValue();
+window:SetScript('OnUpdate', function(_, elapsed)
+      t1 = t1 + elapsed;
+      if t1 > 0.1 then
+         t1 = 0;
+         val = val + 5;
+         if val >= 1000 then
+            val = 0;
+         end
+         pb:SetValue(val);
+         pb2:SetValue(val);
+         pb3:SetValue(val);
+         pb4:SetValue(val);
+      end
+end);
 ```
-
-Result:
-
-![](https://i.imgur.com/doq44I1.png)
