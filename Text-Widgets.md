@@ -99,12 +99,21 @@ local label = StdUi:AddLabel(window, editBox, 'EditBox Label', 'TOP');
 
 ## Demo:
 
-```lua
-local StdUi = LibStub('StdUi');
+![](https://i.imgur.com/iqddHiO.png)
 
+```lua
+---@type StdUi
+local StdUi = LibStub('StdUi');
 
 local window = StdUi:Window(UIParent, 'Title', 400, 400);
 window:SetPoint('CENTER');
+
+local fs = StdUi:FontString(window, 'Simple FontString');
+StdUi:GlueTop(fs, window, 0, -40);
+
+local l = StdUi:Label(window, 'Long Label, Long Label, Long Label, Long Label', 20, nil, 160);
+l:SetJustifyH('MIDDLE');
+StdUi:GlueBelow(l, fs, 0, -10);
 
 local eb1 = StdUi:SimpleEditBox(window, 100, 24);
 eb1:SetPoint('CENTER');

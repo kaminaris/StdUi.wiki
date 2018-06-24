@@ -10,7 +10,7 @@ StdUi has few buttons that you can use:
 ```lua
 StdUi:HighlightButton(parent, width, height, text)
 ```
-![](https://i.imgur.com/XbsjJq6.png)
+![](https://i.imgur.com/f7BJuaB.png)
 
 **Description:**
 
@@ -40,7 +40,7 @@ local button = StdUi:HighlightButton(window, 200, 20, 'Button Text');
 ```lua
 StdUi:Button(parent, width, height, text)
 ```
-![](https://i.imgur.com/evLldFA.png)
+![](https://i.imgur.com/kaPIwQn.png)
 
 **Description:**
 
@@ -70,7 +70,7 @@ local button = StdUi:Button(window, 200, 20, 'Button Text');
 ```lua
 StdUi:SquareButton(parent, width, height, icon)
 ```
-![](https://i.imgur.com/42QD0Ny.png)
+![](https://i.imgur.com/dEa1AZe.png)
 
 **Description:**
 
@@ -169,8 +169,11 @@ local hb = StdUi:HighlightButton(window, 200, 20, 'Highlight');
 local b = StdUi:Button(window, 200, 20, 'Normal Button');
 local sb = StdUi:SquareButton(window, 20, 20, 'DELETE');
 
-StdUi:AutoPosition(window);
+StdUi:GlueTop(hb, window, 10, -40, 'LEFT');
+StdUi:GlueBelow(b, hb, 0, -20);
+StdUi:GlueBelow(sb, b, 0, -20, 'LEFT');
+
 ```
 
 Result:  
-![](https://i.imgur.com/QlHCDjF.gif)
+![](https://i.imgur.com/I5oRNBe.gif)

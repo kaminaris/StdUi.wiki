@@ -66,7 +66,7 @@ To get to specific cell: `tbl.rows[y][x]` where `y` is the row index and `x` is 
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
 
 
-**Example:**
+**Demo:**
 
 ```lua
 local columns = {
