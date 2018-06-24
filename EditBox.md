@@ -13,7 +13,6 @@ StdUi has few editboxes that you can use:
 ```lua
 StdUi:SimpleEditBox(parent, width, height, text)
 ```
-![](https://i.imgur.com/MyXtGeU.png)
 
 **Description:**
 
@@ -38,7 +37,6 @@ local editBox = StdUi:SimpleEditBox(window, 100, 20, 'Initial Text');
 ```lua
 StdUi:SearchEditBox(parent, width, height, placeholderText)
 ```
-![](https://i.imgur.com/yUvezjC.png)
 
 **Description:**
 
@@ -68,7 +66,6 @@ local editBox = StdUi:SearchEditBox(window, 100, 20, 'Search');
 ```lua
 StdUi:EditBox(parent, width, height, text, validator)
 ```
-![](https://i.imgur.com/7Fbx2mu.png)
 
 **Description:**
 
@@ -110,7 +107,6 @@ local editBox = StdUi:EditBox(window, 100, 20, 'Some Text');
 ```lua
 StdUi:NumericBox(parent, width, height, text, validator)
 ```
-![](https://i.imgur.com/srO2LIH.png)
 
 **Description:**
 
@@ -150,7 +146,6 @@ local editBox = StdUi:NumericBox(window, 100, 20, 50);
 ```lua
 StdUi:MoneyBox(parent, width, height, text, validator)
 ```
-![](https://i.imgur.com/PPgn1YZ.png)
 
 **Description:**
 
@@ -195,7 +190,6 @@ local editBox = StdUi:MoneyBox(window, 100, 20, '55g 6s 999c');
 ```lua
 StdUi:MultiLineBox(parent, width, height, text)
 ```
-![](https://i.imgur.com/y9qtMYe.png)
 
 **Description:**
 
@@ -228,6 +222,10 @@ local panel, editBox = StdUi:MultiLineBox(window, 200, 106, 'test');
 
 ## Demo
 
+**Click to play video**
+
+[![](https://i.imgur.com/QUaVW0p.png)](https://a.uguu.se/ogG1Gy2uIIFW_2018-06-24_23-22-53.mp4)
+
 ```lua
 local StdUi = LibStub('StdUi');
 
@@ -235,41 +233,41 @@ local StdUi = LibStub('StdUi');
 local window = StdUi:Window(UIParent, 'Title', 400, 400);
 window:SetPoint('CENTER');
 
-local eb1 = StdUi:SimpleEditBox(window, 150, 20, 'Initial Text');
-StdUi:GlueTop(eb1, window, 10, -30, 'LEFT');
+local eb1 = StdUi:SimpleEditBox(window, 150, 24, 'Initial Text');
+StdUi:GlueTop(eb1, window, 10, -40, 'LEFT');
 
-local eb2 = StdUi:SearchEditBox(window, 150, 20, 'Search');
+local eb2 = StdUi:SearchEditBox(window, 150, 24, 'Search');
 StdUi:GlueBelow(eb2, eb1, 0, -20, 'LEFT');
 
-local eb3 = StdUi:EditBox(window, 150, 20, 'Initial Text');
+local eb3 = StdUi:EditBox(window, 150, 24, 'Initial Text');
 StdUi:GlueBelow(eb3, eb2, 0, -20, 'LEFT');
 
 local function customValidator(self)
-   local text = self:GetText();
-   if text == 'abc' then
-      StdUi:MarkAsValid(self, false); -- red edge
-      return false;
-   else
-      self.value = text;
-      StdUi:MarkAsValid(self, true);
-      return true;
-   end
-   
+	local text = self:GetText();
+	if text == 'abc' then
+		StdUi:MarkAsValid(self, false); -- red edge
+		return false;
+	else
+		self.value = text;
+		StdUi:MarkAsValid(self, true);
+		return true;
+	end
+
 end
 
-local eb4 = StdUi:EditBox(window, 150, 20, 'Initial Text', customValidator);
+local eb4 = StdUi:EditBox(window, 150, 24, 'Initial Text', customValidator);
 StdUi:GlueBelow(eb4, eb3, 0, -20, 'LEFT');
 
-local eb5 = StdUi:NumericBox(window, 150, 20, 99);
+local eb5 = StdUi:NumericBox(window, 150, 24, 99);
 eb5:SetMaxValue(100);
 eb5:SetMinValue(20);
 StdUi:GlueBelow(eb5, eb4, 0, -20, 'LEFT');
 
-local eb6 = StdUi:MoneyBox(window, 150, 20, '55g 6s 999c');
+local eb6 = StdUi:MoneyBox(window, 150, 24, '55g 6s 999c');
 eb6:Validate();
 StdUi:GlueBelow(eb6, eb5, 0, -20, 'LEFT');
+
+
+local mb = StdUi:MultiLineBox(window, 200, 106, 'test');
+StdUi:GlueTop(mb.panel, window, -10, -40, 'RIGHT');
 ```
-
-Result:
-
-![](https://i.imgur.com/dRPNsN6.gif)
