@@ -8,7 +8,7 @@ Code was rewritten and it is **not compatible with original**!
 
 ## Initialization
 ```lua
-local scrollTable = StdUi:ScrollTable(parent, cols, numRows, rowHeight, highlight);
+local scrollTable = StdUi:ScrollTable(parent, cols, numRows, rowHeight);
 ```
 
 **Description:**
@@ -22,7 +22,6 @@ Creates a advanced scrolling table that is perfect for tabular data.
 * `cols` - *table* - Column definition object, explained below
 * `numRows` - *number* - Number of visible rows
 * `rowHeight` - *number* - Height of a row
-* `highlight` - *Color* (optional) - Color which should be used as highlight in format `{r = 1, g = 1, b = 1, a = 1,}`
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
@@ -78,7 +77,10 @@ local col = {
 
 ## Table data format
 
-This widget as opposed to [LibScrollingTable](https://www.wowace.com/projects/lib-st) supports only one but very flexible data format. Basically each row is table that can have any data in it. You decide which of them are being displayed by defining `index` (Data index of cell). Example data format:
+This widget as opposed to [LibScrollingTable](https://www.wowace.com/projects/lib-st) supports only 
+one but very flexible data format. Basically each row is table that can have any data in it. 
+You decide which of them are being displayed by defining `index` (Data index of cell). 
+Example data format:
 
 ```lua
 local data = {
@@ -88,7 +90,8 @@ local data = {
 };
 ```
 
-If there is no column that has index = `'notVisibleData'` then it will not be visible in table. Columns index can be number as well.
+If there is no column that has index = `'notVisibleData'` then it will not be visible in table. 
+**Columns index can be number as well.**
 
 ## Events
 
@@ -127,4 +130,122 @@ Keep in mind that setting `OnEnter`, `OnLeave`, `OnClick` on cell events or `OnC
 events **will override default handlers**. If you wish to prevent that behavior your event handler 
 function should return `true`.
 
+## Demo:
+
+**Click to play Video:**
+
+[![Checkbox Demo](https://i.imgur.com/RJPHjgk.png)](https://a.uguu.se/0CNmmlr0MXNw_2018-06-24_17-54-07.mp4 "Checkbox Demo")
+
+```lua
+local StdUi = LibStub('StdUi');
+
+local window = StdUi:Window(UIParent, 'Title', 500, 500);
+window:SetPoint('CENTER');
+
+local btn = StdUi:Button(window, 100, 24, 'Random Data');
+StdUi:GlueTop(btn, window, 0, -40);
+
+local function showTooltip(frame, show, spellId)
+	if show then
+		GameTooltip:SetOwner(frame);
+		GameTooltip:SetPoint('RIGHT');
+		GameTooltip:SetSpellByID(spellId)
+	else
+		GameTooltip:Hide();
+	end
+
+end
+
+
+local data = {};
+local cols = {
+
+	{
+		name         = 'Index',
+		width        = 40,
+		align        = 'LEFT',
+		index        = 'i',
+		format       = 'number',
+	},
+
+	{
+		name         = 'Spell Id',
+		width        = 60,
+		align        = 'LEFT',
+		index        = 'spellId',
+		format       = 'number',
+		color        = function(table, value)
+			local x = value/200000;
+			return {r=x, g=1-x, b=0, a=1};
+		end
+	},
+	{
+		name         = 'Text',
+		width        = 180,
+		align        = 'LEFT',
+		index        = 'name',
+		format       = 'string',
+	},
+
+	{
+		name         = 'Icon',
+		width        = 40,
+		align        = 'LEFT',
+		index        = 'icon',
+		format       = 'icon',
+		sortable     = false,
+		events         = {
+			OnEnter = function(table, cellFrame, rowFrame, rowData, columnData, rowIndex)
+				local cellData = rowData[columnData.index];
+				showTooltip(cellFrame, true, rowData.spellId);
+				return false;
+			end,
+			OnLeave = function(rowFrame, cellFrame)
+				showTooltip(cellFrame, false);
+				return false;
+			end
+		},
+	},
+}
+
+
+local st = StdUi:ScrollTable(window, cols, 14, 24);
+st:EnableSelection(true);
+StdUi:GlueTop(st, window, 0, -100);
+
+local function getRandomSpell()
+	local name = nil;
+	local icon, castTime, minRange, maxRange, spellId;
+
+	while name == nil do
+		name, _, icon, castTime, minRange, maxRange, spellId =
+		GetSpellInfo(math.random(100, 200000));
+	end
+
+	return {
+		name = name,
+		icon = icon,
+		castTime = castTime,
+		minRange = minRange,
+		maxRange = maxRange,
+		spellId = spellId;
+	};
+end
+
+local function randomizeData()
+	local lx = math.random(1000, 6000);
+	data = {};
+
+	for i=1, lx do
+		local r = getRandomSpell()
+		r.i = i;
+		tinsert(data, r);
+	end
+
+	-- update scroll table data
+	st:SetData(data);
+end
+
+btn:SetScript('OnClick', randomizeData);
+```
 
