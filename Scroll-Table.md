@@ -15,7 +15,7 @@ local scrollTable = StdUi:ScrollTable(parent, cols, numRows, rowHeight);
 
 Creates a advanced scrolling table that is perfect for tabular data.
 
-![](https://i.imgur.com/hpWLOPw.png)
+![](https://i.imgur.com/muHRS4j.png)
 
 **Arguments:**
 * `parent` - *Frame* - object that should be a parent of scrolling table
