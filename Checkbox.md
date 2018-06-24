@@ -117,7 +117,7 @@ If there is none selected or group is empty it will return `nil`
 
 **Click to play video:**
 
-[![Checkbox Demo](https://i.imgur.com/bo50acl.png)](http://www.youtube.com/watch?v=UCxzApEv3iE "Checkbox Demo")
+[![Checkbox Demo](https://i.imgur.com/bo50acl.png)](https://a.uguu.se/1YRQxZVTSb5O_2018-06-24_17-43-18.mp4 "Checkbox Demo")
 
 ```lua
 local StdUi = LibStub('StdUi');
