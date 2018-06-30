@@ -1,6 +1,7 @@
 ## Home
 
 1. [Home/Usage/Installation](https://github.com/kaminaris/StdUi/wiki/Home)
+1. [Component Stability](https://github.com/kaminaris/StdUi/wiki/Component-Stability)
 
 ## Widgets
 
