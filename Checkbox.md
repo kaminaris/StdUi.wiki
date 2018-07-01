@@ -39,6 +39,13 @@ Checkbox has all methods that normal `Button` has plus:
 If it is unchecked, it will return `nil`.
 * `AutoWidth()` - Special method that will resize your checkbox to make sure text will be one line.
 It is automatically executed if you do not provide `width` in constructor
+* `OnValueChanged(self, state, value)` - Despite its name, it does NOT trigger when value has changed
+but when it checked state has changed. `state` indicates if checkbox is checked. `value` is the 
+current value of checkbox. Override this if you wish to have notification when user clicks on checkbox.
+* `SetText(text)` - Sets the new text on checkbox.
+
+> **Warning:** Please do not SetScript `OnClick` because it will break checkbox functionality
+use`OnValueChanged` instead OR `HookScript`
 
 **Named children:**
 
