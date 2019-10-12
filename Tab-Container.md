@@ -1,7 +1,6 @@
 # Component stability: **Beta**
 
 StdUi give you ability to create Tab container:
-> **Warning:** Vertical tabs has not been implemented yet.
 
 ```lua
 StdUi:TabPanel(parent, width, height, tabs)
