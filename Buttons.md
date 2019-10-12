@@ -162,7 +162,7 @@ end);
 ```lua
 local StdUi = LibStub('StdUi');
 
-local window = StdUi:Window(nil, 'test', 400, 300);
+local window = StdUi:Window(nil, 400, 300, 'Title');
 window:SetPoint('CENTER', 0, 0);
 
 local hb = StdUi:HighlightButton(window, 200, 20, 'Highlight');
@@ -176,4 +176,4 @@ StdUi:GlueBelow(sb, b, 0, -20, 'LEFT');
 ```
 
 Result:  
-![](https://i.imgur.com/I5oRNBe.gif)
+![](https://i.imgur.com/ssq1aml.gif)
