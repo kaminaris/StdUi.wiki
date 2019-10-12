@@ -100,8 +100,7 @@ local tooltip = StdUi:Tooltip(button, 'Simple text in blizzard tooltip', 'simp_t
 
 ## Demo:
 
-Click to play video:  
-[![](https://i.imgur.com/61kpgLO.png)](https://streamable.com/w9fvb)
+![](https://i.imgur.com/O68Xtmo.gif)
 
 Code:
 
@@ -109,7 +108,7 @@ Code:
 ---@type StdUi
 local StdUi = LibStub('StdUi');
 
-local window = StdUi:Window(UIParent, 'Title', 500, 500);
+local window = StdUi:Window(UIParent, 500, 500, 'Title');
 window:SetPoint('CENTER');
 
 local anchor = 'TOPRIGHT';
@@ -143,13 +142,13 @@ StdUi:GlueTop(bA, window, -10, -40, 'RIGHT');
 StdUi:FrameTooltip(bA, 'Click to change anchor', 'simp_tooltip4', 'TOPRIGHT', true);
 bA:SetScript('OnClick', function(s)
 	if     anchor == 'TOP' then         anchor = 'TOPRIGHT';
-	elseif anchor == 'BOTTOM' then      anchor = 'BOTTOMLEFT';
+	elseif anchor == 'BOTTOM' then        anchor = 'BOTTOMLEFT';
 	elseif anchor == 'LEFT' then        anchor = 'TOPLEFT';
-	elseif anchor == 'RIGHT' then       anchor = 'BOTTOMRIGHT';
-	elseif anchor == 'TOPLEFT' then     anchor = 'TOP';
+	elseif anchor == 'RIGHT' then        anchor = 'BOTTOMRIGHT';
+	elseif anchor == 'TOPLEFT' then        anchor = 'TOP';
 	elseif anchor == 'TOPRIGHT' then    anchor = 'RIGHT';
-	elseif anchor == 'BOTTOMLEFT' then  anchor = 'LEFT';
-	elseif anchor == 'BOTTOMRIGHT' then anchor = 'BOTTOM';
+	elseif anchor == 'BOTTOMLEFT' then    anchor = 'LEFT';
+	elseif anchor == 'BOTTOMRIGHT' then    anchor = 'BOTTOM';
 	else                                anchor = 'CENTER';
 	end
 
