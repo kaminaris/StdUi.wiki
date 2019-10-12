@@ -2,9 +2,9 @@
 
 StdUi has 2 scroll frames:
 
-* [Scroll Frame](https://github.com/kaminaris/StdUi/wiki/10.-Scroll-Frames#scroll-frame)
-* [Faux Scroll Frame](https://github.com/kaminaris/StdUi/wiki/10.-Scroll-Frames#faux-scroll-frame)
-* [Hybrid Scroll Frame](https://github.com/kaminaris/StdUi/wiki/10.-Scroll-Frames#hybrid-scroll-frame)
+* [Scroll Frame](https://github.com/kaminaris/StdUi/wiki/Scroll-Frames#scroll-frame)
+* [Faux Scroll Frame](https://github.com/kaminaris/StdUi/wiki/Scroll-Frames#faux-scroll-frame)
+* [Hybrid Scroll Frame](https://github.com/kaminaris/StdUi/wiki/Scroll-Frames#hybrid-scroll-frame)
 
 
 ## Scroll Frame
