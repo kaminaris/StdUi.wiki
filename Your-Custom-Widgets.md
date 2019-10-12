@@ -24,7 +24,7 @@ flat:SetScript('OnClick', function()
     print('Test');
 end);
 ```
-![](https://i.imgur.com/QkdNeDK.png)
+![](https://i.imgur.com/4fusqNO.png)
 
 ## 2. Register reusable widget  
 
