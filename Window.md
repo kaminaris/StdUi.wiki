@@ -29,13 +29,13 @@ Window has all methods that normal `Frame` has plus:
 
 * `SetWindowTitle(text)` - Sets the new window title.
 
-> **Warning:** Please do not set script `OnClick` on `closeBtn` because it will no longer hide button, use `HookScript` instead.
+> **Warning:** Please do not set script `OnClick` on `closeBtn` because it will no longer hide window, use `HookScript` instead.
 
 **Named children:**
 
-* `window.titlePanel` - **Frame** - frame that is used as widnow title panel
-* `window.titlePanel.label` - **FontString** - font string that is used as window label
-* `window.closeBtn` - **Button** - Close button
+* `titlePanel` - **Frame** - frame that is used as widnow title panel
+* `titlePanel.label` - **FontString** - font string that is used as window label
+* `closeBtn` - **Button** - Close button
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
@@ -61,7 +61,7 @@ All dialogs are contained in `StdUi.dialogs` table.
 
 **Named children:**
 
-* `dialog.messageLabel` - **FontString** - font string that is used as dialog message
+* `messageLabel` - **FontString** - font string that is used as dialog message
 
 ## Confirm
 ```lua
@@ -111,7 +111,7 @@ local buttons = {
 
 **Named children:**
 
-* `confirm.buttons` - Array of **Frame** - button frames
+* `buttons` - Array of **Frame** - button frames
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
