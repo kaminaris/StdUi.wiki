@@ -2,7 +2,7 @@
 
 ## Dropdown
 ```lua
-StdUi:Dropdown(parent, width, height, options, value, multi)
+StdUi:Dropdown(parent, width, height, options, value, multi, assoc)
 ```
 
 **Description:**
@@ -23,6 +23,19 @@ HTML select, option list will always match select width.
 * `options` - *table* - List of elements
 * `value` - *any* - Initial value of Dropdown
 * `multi` - *bool* - If you set this to true, dropdown will behave like multiselect
+* `assoc` - *bool* - If you use multiselect, this will turn dropdown to work with associative array mode instead of normal arrya:
+
+**Associative array mode:**
+
+Normally dropdown sets value to something like this:
+```lua
+{ 1, 2, 6 }
+```
+
+However if you set assoc param to `true` it will modify value table like this:
+```lua
+{ [1] = true, [2] = true, [3] = false, [4] = false, [5] = false, [6] = true }
+```
 
 **Returns:**
 * [`Button`](http://wowwiki.wikia.com/wiki/XML/Button)
@@ -31,7 +44,7 @@ HTML select, option list will always match select width.
 
 Options should be array of tables. Each option should have `text` and `value`. Each option 
 may contain additional elements. `value` may be of any type however `number` or `string` is 
-recommended.
+recommended. **WARNING**: Widget will throw errors if you use complex values with associative mode.
 
 > Note: values should be of the same type across all options
 
@@ -68,6 +81,7 @@ set and value does not match anything from options, placeholder text will be ret
 **Named children:**
 
 * `dropdown.multi` - *bool* - Read only, indicates if dropdown is in multiselect mode
+* `dropdown.assoc` - *bool* - indicates if dropdown is in associative mode, does nothing if dropdown is not multiselet
 * `dropdown.text` - *FontString* - font string that is used as dropdown text
 * `dropdown.dropTex` - *Texture* - Arrow Texture on the right of dropdown
 * `dropdown.options` - *table* - Table of options
