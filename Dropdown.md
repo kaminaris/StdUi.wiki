@@ -94,13 +94,12 @@ Because `optsFrame` is a `FauxScrollFrame` widget, please refer:
 
 ## Demo
 
-![](https://i.imgur.com/ZbWJvZR.gif)
+![](https://i.imgur.com/Exn3qQy.gif)
 
 ```lua
 local StdUi = LibStub('StdUi');
 
-
-local window = StdUi:Window(UIParent, 'Title', 300, 200);
+local window = StdUi:Window(UIParent, 300, 200, 'Title');
 window:SetPoint('CENTER');
 
 local items = {
@@ -127,7 +126,6 @@ local dd2 = StdUi:Dropdown(window, 200, 20, items2);
 dd2:SetPlaceholder('-- Please Select --');
 StdUi:GlueBelow(dd2, dd, 0, -20);
 
-
 local items3 = {
 	{text = 'test 4', value = 'one'},
 	{text = 'test 2', value = 'two'},
@@ -147,7 +145,6 @@ ddm.OnValueChanged = function(self, value)
 	print('Dropdown Text: ', self:GetText());
 end;
 
-
 local b = StdUi:Button(window, 60, 20, 'Random');
 StdUi:GlueTop(b, window, 0, -40);
 b:SetScript('OnClick', function()
@@ -158,5 +155,4 @@ b:SetScript('OnClick', function()
 	end
 	dd2:SetOptions(opts)
 end);
-
 ```
