@@ -99,13 +99,13 @@ local label = StdUi:AddLabel(window, editBox, 'EditBox Label', 'TOP');
 
 ## Demo:
 
-![](https://i.imgur.com/iqddHiO.png)
+![](https://i.imgur.com/LnuW3Ve.png)
 
 ```lua
 ---@type StdUi
 local StdUi = LibStub('StdUi');
 
-local window = StdUi:Window(UIParent, 'Title', 400, 400);
+local window = StdUi:Window(UIParent, 400, 400, 'Title');
 window:SetPoint('CENTER');
 
 local fs = StdUi:FontString(window, 'Simple FontString');
