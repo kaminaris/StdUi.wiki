@@ -65,4 +65,4 @@ StdUi:GlueBelow(nflat2, nflat);
 local nflat3 = StdUi:MyPanelButton(window, 150, 20, 'NOT flat button 3');
 StdUi:GlueBelow(nflat3, nflat2);
 ```
-![](https://i.imgur.com/C3RcvFh.png)
+![](https://i.imgur.com/UFY2QQE.png)
