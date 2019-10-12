@@ -195,8 +195,6 @@ StdUi:MultiLineBox(parent, width, height, text)
 
 Multi line box is a special kind of widget which is a combination of `ScrollFrame` + `EditBox`. As the name suggests, it supports multiple lines of text.
 
-> **Note:** Please keep in mind anchoring `editBox` variable will never work. You should anchor the `panel`.
-
 **Arguments:**
 * `parent` **Frame** - object that should be a parent of EditBox
 * `width` **number** (Optional) - Width of the EditBox
@@ -204,20 +202,18 @@ Multi line box is a special kind of widget which is a combination of `ScrollFram
 * `text` **string** (Optional) - String that should be as initial value
 
 **Returns:**
-* [`Frame`](http://wowwiki.wikia.com/wiki/UIOBJECT_Frame)
-* [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
+* [`Frame`](http://wowwiki.wikia.com/wiki/UIOBJECT_Frame) - Frame that is a parent for whole `EditBox` and `ScrollFrame`. Use it to make your anchors.
 
 **Named children:**
 
 * `editBox.scrollFrame` - **ScrollFrame** - ScrollFrame that has `EditBox` in it
-* `editBox.panel` - **Frame** - Frame that is a parent for whole `EditBox` and `ScrollFrame`. Use it to make your anchors.
 
 From a `scrollFrame` you can actually get to its `ScrollBar` if needed.
 
 **Example:**
 
 ```lua
-local panel, editBox = StdUi:MultiLineBox(window, 200, 106, 'test');
+local widget = StdUi:MultiLineBox(window, 200, 106, 'test');
 ```
 
 ## Demo
@@ -264,7 +260,6 @@ StdUi:GlueBelow(eb5, eb4, 0, -20, 'LEFT');
 local eb6 = StdUi:MoneyBox(window, 150, 24, '55g 6s 999c');
 eb6:Validate();
 StdUi:GlueBelow(eb6, eb5, 0, -20, 'LEFT');
-
 
 local mb = StdUi:MultiLineBox(window, 200, 106, 'test');
 StdUi:GlueTop(mb, window, -10, -40, 'RIGHT');
