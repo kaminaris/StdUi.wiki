@@ -7,7 +7,7 @@ You have 2 options here:
  There is absolutely no problem with that. For example:
 
 ```lua
-local window = StdUi:Window(UIParent, 'Title', 300, 300);
+local window = StdUi:Window(UIParent, 300, 300, 'Title');
 window:SetPoint('CENTER');
 
 local button = CreateFrame('Button', nil, window, 'UIPanelButtonTemplate'); -- window as parent
@@ -52,7 +52,7 @@ end);
 `RegisterWidget` will return `true` if registering widget succeeds and `false` if it already exists within `StdUi` namespace. And use it:
 
 ```lua
-local window = StdUi:Window(UIParent, 'Title', 300, 300);
+local window = StdUi:Window(UIParent, 300, 300, 'Title');
 window:SetPoint('CENTER');
 
 -- when you use your widget in OOP way (:), you should not provide self argument
