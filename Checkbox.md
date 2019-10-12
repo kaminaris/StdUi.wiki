@@ -122,15 +122,12 @@ If there is none selected or group is empty it will return `nil`
 
 ## Demo:
 
-**Click to play video:**
-
-[![Checkbox Demo](https://i.imgur.com/bo50acl.png)](https://a.uguu.se/1YRQxZVTSb5O_2018-06-24_17-43-18.mp4 "Checkbox Demo")
+![](https://i.imgur.com/3qZLY1q.gif)
 
 ```lua
 local StdUi = LibStub('StdUi');
 
-
-local window = StdUi:Window(UIParent, 'Title', 400, 400);
+local window = StdUi:Window(UIParent, 400, 400, 'Title');
 window:SetPoint('CENTER');
 
 local check = StdUi:Checkbox(window, 'Test Checkbox');
@@ -148,7 +145,9 @@ local radio3 = StdUi:Radio(window, 'Test Radio 3', 'tr1');
 radio3:SetValue('three');
 StdUi:GlueBelow(radio3, radio2, 0, -10, 'LEFT');
 
-
+StdUi:OnRadioGroupValueChanged('tr1', function(v)
+	print('radio group changed value', v)
+end)
 
 local checkD = StdUi:Checkbox(window, 'Test Checkbox');
 StdUi:GlueTop(checkD, window, -10, -40, 'RIGHT');
@@ -169,5 +168,23 @@ local b2 = StdUi:Button(window, checkD:GetWidth(), 20, 'Print Radio Value');
 StdUi:GlueBelow(b2, b, 0, -10, 'LEFT');
 b2:SetScript('OnClick', function()
 	print(StdUi:GetRadioGroupValue('tr1'));
+end);
+
+local b3 = StdUi:Button(window, checkD:GetWidth(), 20, 'Disable/Enable');
+StdUi:GlueBelow(b3, b2, 0, -10, 'LEFT');
+b3:SetScript('OnClick', function()
+	if check.isDisabled then
+		print('ena');
+		check:Enable();
+		radio1:Enable();
+		radio2:Enable();
+		radio3:Enable();
+	else
+		print('disa');
+		check:Disable();
+		radio1:Disable();
+		radio2:Disable();
+		radio3:Disable();
+	end
 end);
 ```
