@@ -79,43 +79,62 @@ Aside from having all `Frame` methods, tab container also has:
 
 ## Demo
 
+![](https://i.imgur.com/uzwm4m6.gif)
+
 ```lua
 local StdUi = LibStub('StdUi');
 
-
-local window = StdUi:Window(UIParent, 'Title', 400, 400);
+local window = StdUi:Window(UIParent, 800, 400, 'Title');
 window:SetPoint('CENTER');
 
 local t = {
-   {
-      name = 'firstTab',
-      title = 'First',
-   },
-   {
-      name = 'secondTab',
-      title = 'Second',
-   },
-   {
-      name = 'thirdTab',
-      title = 'Third'
-   }
+	{
+		name = 'firstTab',
+		title = 'First',
+	},
+	{
+		name = 'secondTab',
+		title = 'Second',
+	},
+	{
+		name = 'thirdTab',
+		title = 'Third'
+	}
 }
 
-local tabFrame = StdUi:TabPanel(window, nil, nil, t);
-StdUi:GlueAcross(tabFrame, window, 10, -100, -10, 20);
+local t2 = CopyTable(t);
 
-tabFrame:EnumerateTabs(function(tab)
-      local l = StdUi:Label(tab.frame, 'frejm: ' .. tab.title);
-      StdUi:GlueTop(l, tab.frame, 0, -10, 'CENTER');
+local tabFrameV = StdUi:TabPanel(window, nil, nil, t, true);
+local tabFrameH = StdUi:TabPanel(window, nil, nil, t2, false);
+StdUi:GlueAcross(tabFrameV, window, 10, -100, -410, 20);
+StdUi:GlueAcross(tabFrameH, window, 410, -100, -10, 20);
+
+tabFrameV:EnumerateTabs(function(tab)
+	local l = StdUi:Label(tab.frame, 'frejm: ' .. tab.title);
+	StdUi:GlueTop(l, tab.frame, 0, -10, 'CENTER');
+end);
+
+tabFrameH:EnumerateTabs(function(tab)
+	local l = StdUi:Label(tab.frame, 'frejm: ' .. tab.title);
+	StdUi:GlueTop(l, tab.frame, 0, -10, 'CENTER');
 end);
 
 -- button to add tabs
 
-local b = StdUi:Button(window, 100, 20, 'Add Tab');
-StdUi:GlueTop(b, window, 10, -30, 'LEFT');
-b:SetScript('OnClick', function()
-      tinsert(t, {name = 'anotherTab' .. (#t + 1), title = 'Another Tab'});
-      tabFrame:Update(t);
+local bV = StdUi:Button(window, 100, 20, 'Add Tab');
+local bH = StdUi:Button(window, 100, 20, 'Add Tab');
+
+StdUi:GlueTop(bV, window, 10, -30, 'LEFT');
+StdUi:GlueTop(bH, window, 410, -30, 'LEFT');
+
+bV:SetScript('OnClick', function()
+	tinsert(t, {name = 'anotherTab' .. (#t + 1), title = 'Another Tab'});
+	tabFrameV:Update(t);
+end);
+
+bH:SetScript('OnClick', function()
+	tinsert(t2, {name = 'anotherTab' .. (#t2 + 1), title = 'Another Tab'});
+	tabFrameH:Update(t2);
 end);
 ```
 
