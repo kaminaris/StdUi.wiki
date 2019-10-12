@@ -94,8 +94,54 @@ Same as `ScrollFrame` plus:
 
 **Example:**
 
+![](https://i.imgur.com/jiLULT2.gif)
+
 ```lua
-local panel, scrollFrame, scrollChild, scrollBar = StdUi:FauxScrollFrame(window, 200, 400, 10, 21);
+local StdUi = LibStub('StdUi');
+
+local window = StdUi:Window(UIParent, 500, 500, 'Title');
+window:SetPoint('CENTER');
+
+local sf = StdUi:ScrollFrame(window, 200, 402);
+StdUi:GlueTop(sf, window, 10, -30, 'LEFT');
+
+local fsf = StdUi:FauxScrollFrame(window, 200, 402, 19, 21);
+StdUi:GlueTop(fsf, window, -10, -30, 'RIGHT');
+
+window.items = {};
+window.items2 = {};
+
+local list = {};
+local function generateData(i)
+	list = {};
+	for n = 1, i do
+		list[n] = {text = tostring(n), value = 'obj' .. n};
+	end
+
+end
+
+generateData(100);
+
+local function update(parent, btn, data)
+	btn.data = data;
+	btn:SetText(data.text);
+	StdUi:SetObjSize(btn, 60, 20);
+	btn:SetPoint('RIGHT');
+	btn:SetPoint('LEFT');
+
+	if not btn:HasScript('OnClick') then
+		btn:SetScript('OnClick', function(self)
+			print(self.data.value);
+		end);
+	end
+
+	return btn;
+end
+
+StdUi:ObjectList(sf.scrollChild, window.items, 'Button', update, list, 1, 0, 0);
+
+StdUi:ObjectList(fsf.scrollChild, window.items2, 'Button', update, list, 1, 0, 0);
+fsf.itemCount = #list;
 ```
 
 ## Hybrid Scroll Frame
