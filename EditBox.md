@@ -222,15 +222,13 @@ local panel, editBox = StdUi:MultiLineBox(window, 200, 106, 'test');
 
 ## Demo
 
-**Click to play video**
-
-[![](https://i.imgur.com/QUaVW0p.png)](https://a.uguu.se/ogG1Gy2uIIFW_2018-06-24_23-22-53.mp4)
+![](https://i.imgur.com/lC6HmlV.png)
 
 ```lua
 local StdUi = LibStub('StdUi');
 
 
-local window = StdUi:Window(UIParent, 'Title', 400, 400);
+local window = StdUi:Window(UIParent, 400, 400, 'Title');
 window:SetPoint('CENTER');
 
 local eb1 = StdUi:SimpleEditBox(window, 150, 24, 'Initial Text');
@@ -269,5 +267,5 @@ StdUi:GlueBelow(eb6, eb5, 0, -20, 'LEFT');
 
 
 local mb = StdUi:MultiLineBox(window, 200, 106, 'test');
-StdUi:GlueTop(mb.panel, window, -10, -40, 'RIGHT');
+StdUi:GlueTop(mb, window, -10, -40, 'RIGHT');
 ```
