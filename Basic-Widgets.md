@@ -29,10 +29,14 @@ StdUi:Frame(parent, width, height, inherits)
 This is the simplest implementation of [Frame](http://wowwiki.wikia.com/wiki/XML/Frame) object that that does not have any backdrop.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `width` **number** (Optional) - Width of the frame
-* `height` **number** (Optional) - Height of the frame
-* `inherits` **string** (Optional) - Template to inherit from
+
+| Argument   | Type                  | Optional | Description                    |
+|------------|-----------------------|----------|--------------------------------|
+| `parent`   | **Frame**             | -        | Object that should be a parent |
+| `width`    | **number**            | Y        | Width of the frame             |
+| `height`   | **number**            | Y        | Height of the frame            |
+| `inherits` | **string**            | Y        | Template to inherit from       |
+
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
@@ -53,10 +57,14 @@ StdUi:Panel(parent, width, height, inherits)
 Similar to [Frame]() widget but has proper backdrop.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `width` **number** (Optional) - Width of the panel
-* `height` **number** (Optional) - Height of the panel
-* `inherits` **string** (Optional) - Template to inherit from
+
+| Argument   | Type       | Optional | Description                    |
+|------------|------------|----------|--------------------------------|
+| `parent`   | **Frame**  | -        | Object that should be a parent |
+| `width`    | **number** | Y        | Width of the panel             |
+| `height`   | **number** | Y        | Height of the panel            |
+| `inherits` | **string** | Y        | Template to inherit from       |
+
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
@@ -78,11 +86,14 @@ StdUi:PanelWithLabel(parent, width, height, inherits, text)
 Panel that has FontString in the center of frame. That font string is initially anchored to whole frame.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `width` **number** (Optional) - Width of the panel
-* `height` **number** (Optional) - Height of the panel
-* `inherits` **string** (Optional) - Template to inherit from
-* `text` **string** - Text that should be on the Panel
+
+| Argument   | Type       | Optional | Description                      |
+|------------|------------|----------|----------------------------------|
+| `parent`   | **Frame**  | -        | object that should be a parent   |
+| `width`    | **number** | Y        | Width of the panel               |
+| `height`   | **number** | Y        | Height of the panel              |
+| `inherits` | **string** | Y        | Template to inherit from         |
+| `text`     | **string** | -        | Text that should be on the Panel |
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
