@@ -17,13 +17,13 @@ Additionally this component provides a way to add labels to existing `Frame`:
 StdUi:FontString(parent, text, inherit)
 ```
 
-**Description**
+### Description
 
 Creates a simple [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) object that has set
 font, font size, effects according to `StdUi` configuration. Additionaly it is justified 
 vertically to left and horizontally to middle.
 
-**Arguments**
+### Arguments
 
 | Argument  | Type           | Optional | Description                                   |
 |-----------|----------------|----------|-----------------------------------------------|
@@ -31,10 +31,10 @@ vertically to left and horizontally to middle.
 | `text`    | **string**     | Y        | Text that should be visible                   |
 | `inherit` | **FontString** | Y        | Object that should be used as template        |
 
-**Returns**
+### Returns
 * [`FontString`](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString)
 
-**Example**
+### Example
 
 ```lua
 local text = StdUi:FontString(frame, 'Some text');
