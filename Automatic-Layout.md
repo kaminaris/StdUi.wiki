@@ -38,7 +38,8 @@ In addition to new methods, 2 new named children will be added to frame:
 		left   = 10,
 		bottom = 10,
 	}
-}```
+}
+```
 
 **Row Config**
 
