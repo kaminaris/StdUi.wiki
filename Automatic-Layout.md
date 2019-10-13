@@ -58,6 +58,8 @@ In addition to new methods, 2 new named children will be added to frame:
 
 This function is equivalent of running directly `frame:AddRow(config)` and basically it is responsible for handling and drawing rows.
 
+> **WARNING:** You must set height of each widget yourself, row height depends on tallest widget in row
+
 ```lua
 StdUi:EasyLayout(parent, config)
 ```
@@ -95,4 +97,60 @@ StdUi:EasyLayout(parent, config)
 		left   = 0
 	}
 }
+```
+
+### Demo
+
+![](https://i.imgur.com/dP8DuUc.png)
+
+```lua
+---@type StdUi
+local StdUi = LibStub('StdUi');
+
+local window = StdUi:Window(UIParent, 600, 600, 'Title');
+window:SetPoint('CENTER');
+
+StdUi:EasyLayout(window, { padding = { top = 40 } });
+
+-- Editboxes
+local e1 = StdUi:SearchEditBox(window, nil, 20, 'Search');
+local e2 = StdUi:MoneyBox(window, nil, 20, '10g');
+local e3 = StdUi:NumericBox(window, nil, 20, '15');
+
+StdUi:AddLabel(window, e1, 'Search Label');
+StdUi:AddLabel(window, e2, 'Money Label');
+StdUi:AddLabel(window, e3, 'Search Label');
+
+-- Row top margin to account for labels
+local r1 = window:AddRow({ margin = { top = 20} });
+r1:AddElement(e1, { column = 6 });
+r1:AddElement(e2, { column = 3 });
+r1:AddElement(e3, { column = 3 });
+
+local l1 = StdUi:Label(window, 'Some Label 1');
+local l2 = StdUi:Label(window, 'Some Label 2');
+local l3 = StdUi:Label(window, 'Some Label 3');
+local l4 = StdUi:Label(window, 'Some Label 4');
+
+local r2 = window:AddRow();
+r2:AddElements(l1, l2, l3, l4, { column = 'even' });
+
+local he = StdUi:MultiLineBox(window, 200, 200, 'Initial Text');
+
+local r3 = window:AddRow();
+r3:AddElement(he);
+
+-- Row with custom paddings
+local r4 = window:AddRow({ margin = { right = 10, left = 10 } });
+
+local buttons = {};
+for i = 1, 12 do
+	local b = StdUi:Button(window, nil, 20, 'B' .. i);
+	tinsert(buttons, b);
+end
+tinsert(buttons, { column = 'even' });
+r4:AddElements(unpack(buttons));
+
+-- run this once, or set it as OnShow script handler
+window:DoLayout();
 ```
