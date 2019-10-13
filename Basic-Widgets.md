@@ -89,7 +89,7 @@ Panel that has FontString in the center of frame. That font string is initially 
 
 | Argument   | Type       | Optional | Description                      |
 |------------|------------|----------|----------------------------------|
-| `parent`   | **Frame**  | -        | object that should be a parent   |
+| `parent`   | **Frame**  | -        | Object that should be a parent   |
 | `width`    | **number** | Y        | Width of the panel               |
 | `height`   | **number** | Y        | Height of the panel              |
 | `inherits` | **string** | Y        | Template to inherit from         |
@@ -119,20 +119,25 @@ StdUi:PanelWithTitle(parent, width, height, text, titleWidth, titleHeight)
 Panel that has title bar on the top of it. Title bar is anchored above the actual frame in 50% of its height.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `width` **number** (Optional) - Width of the panel
-* `height` **number** (Optional) - Height of the panel
-* `text` **string** (Optional) - Text that should be on the title bar
-* `titleWidth` **number** (Optional, default: 100) - Width of title bar
-* `titleHeight` **number** (Optional, default: 20) - Height of title bar
+
+| Argument      | Type       | Optional     | Description                          |
+|---------------|------------|--------------|--------------------------------------|
+| `parent`      | **Frame**  | -            | Object that should be a parent       |
+| `width`       | **number** | Y            | Width of the panel                   |
+| `height`      | **number** | Y            | Height of the panel                  |
+| `text`        | **string** | Y            | Text that should be on the title bar |
+| `titleWidth`  | **number** | Default: 100 | Width of title bar                   |
+| `titleHeight` | **number** | Default: 20  | Height of title bar                  |
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
 
 **Named children:**
 
-* `panel.titlePanel` - **Frame** - Title bar frame (instance of PanelWithLabel)
-* `panel.titlePanel.label` - **FontString** - font string that is used as title bar text
+| Child                    | Type           | Description                                  |
+|--------------------------|----------------|----------------------------------------------|
+| `panel.titlePanel`       | **Frame**      | Title bar frame (instance of `PanelWithLabel`) |
+| `panel.titlePanel.label` | **FontString** | font string that is used as title bar text   |
 
 **Example:**
 
@@ -150,10 +155,14 @@ StdUi:Texture(parent, width, height, texture)
 This is the simplest implementation of [Texture](http://wowwiki.wikia.com/wiki/XML/Texture) object. By default, textures are drawn on `'ARTWORK'` layer.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `width` **number** (Optional) - Width of the texture
-* `height` **number** (Optional) - Height of the texture
-* `texture` **string** (Optional) - Texture path
+
+| Argument  | Type       | Optional | Description                    |
+|-----------|------------|----------|--------------------------------|
+| `parent`  | **Frame**  | -        | Object that should be a parent |
+| `width`   | **number** | Y        | Width of the texture           |
+| `height`  | **number** | Y        | Height of the texture          |
+| `texture` | **string** | Y        | Texture path                   |
+
 
 **Returns:**
 * [`Texture`](http://wowwiki.wikia.com/wiki/XML/Texture)
@@ -178,10 +187,11 @@ StdUi:ArrowTexture(parent, direction)
 Note: It is used in scroll bars.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `direction` **string** (Optional) - Direction of arrow:
-    * `'UP'` - Arrow up
-    * `'DOWN'` (Default) - Arrow down
+
+| Argument    | Type       | Optional      | Description                    |
+|-------------|------------|---------------|--------------------------------|
+| `parent`    | **Frame**  | -             | Object that should be a parent |
+| `direction` | **string** | Default: 'UP' | Direction of arrow: either `'UP'` or `'DOWN'`  |
 
 **Returns:**
 * [`Texture`](http://wowwiki.wikia.com/wiki/XML/Texture)
