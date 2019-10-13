@@ -1,4 +1,4 @@
-# Component stability: **Beta**
+## Component stability: **Beta**
 
 StdUi has few editboxes that you can use:
 
@@ -14,20 +14,23 @@ StdUi has few editboxes that you can use:
 StdUi:SimpleEditBox(parent, width, height, text)
 ```
 
-**Description:**
+### Description
 
 This is the simplest implementation of [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox). It does not have any validators and its value is updated on the fly. It is worth to mention that `OnEscapePressed` is already hooked and clears focus so you don't need to hook it yourself.
 
-**Arguments:**
-* `parent` **Frame** - object that should be a parent of EditBox
-* `width` **number** (Optional) - Width of the EditBox
-* `height` **number** (Optional) - Height of the EditBox
-* `text` **string** (Optional) - String that should be as initial value
+### Arguments:
 
-**Returns:**
+| Argument | Type       | Optional | Description                               |
+|----------|------------|----------|-------------------------------------------|
+| `parent` | **Frame**  | -        | Object that should be a parent of EditBox |
+| `width`  | **number** | -        | Width of the EditBox                      |
+| `height` | **number** | -        | Height of the EditBox                     |
+| `text`   | **string** | Y        | String that should be as initial value    |
+
+### Returns
 * [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
 
-**Example:**
+### Example
 
 ```lua
 local editBox = StdUi:SimpleEditBox(window, 100, 20, 'Initial Text');
@@ -38,25 +41,31 @@ local editBox = StdUi:SimpleEditBox(window, 100, 20, 'Initial Text');
 StdUi:SearchEditBox(parent, width, height, placeholderText)
 ```
 
-**Description:**
+### Description
 
 Very similar to simple edit box with few key differences: It has placeholder text and placeholder icon. Placeholder automatically hides when you type something in the editbox. `OnTextChanged` is hooked because of that.
 
-**Arguments:**
-* `parent` **Frame** - object that should be a parent of EditBox
-* `width` **number** (Optional) - Width of the EditBox
-* `height` **number** (Optional) - Height of the EditBox
-* `placeholderText` **string** (Optional) - String that should be placeholder
+### Arguments
 
-**Returns:**
+| Argument          | Type       | Optional | Description                               |
+|-------------------|------------|----------|-------------------------------------------|
+| `parent`          | **Frame**  | -        | object that should be a parent of EditBox |
+| `width`           | **number** | -        | Width of the EditBox                      |
+| `height`          | **number** | -        | Height of the EditBox                     |
+| `placeholderText` | **string** | Y        | String that should be placeholder         |
+
+### Named children
+
+| Child                       | Type           | Description                                 |
+|-----------------------------|----------------|---------------------------------------------|
+| `editBox.placeholder.label` | **FontString** | FontString that is used as placeholder text |
+| `editBox.placeholder.icon`  | **Texture**    | Texture that is used as placeholder icon    |
+
+### Returns
+
 * [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
 
-**Named children:**
-
-* `editBox.placeholder.label` - **FontString** - FontString that is used as placeholder text
-* `editBox.placeholder.icon` - **Texture** - Texture that is used as placeholder icon
-
-**Example:**
+### Example
 
 ```lua
 local editBox = StdUi:SearchEditBox(window, 100, 20, 'Search');
@@ -67,11 +76,11 @@ local editBox = StdUi:SearchEditBox(window, 100, 20, 'Search');
 StdUi:EditBox(parent, width, height, text, validator)
 ```
 
-**Description:**
+### Description
 
 A proper implementation of EditBox with validator. It does have OK button that shows whenever value has changed and is different from last value. Because of that `OnTextChanged`, `OnEnterPressed` hooks are used.
 
-**Arguments:**
+### Arguments
 * `parent` **Frame** - object that should be a parent of EditBox
 * `width` **number** (Optional) - Width of the EditBox
 * `height` **number** (Optional) - Height of the EditBox
