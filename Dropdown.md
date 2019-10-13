@@ -48,7 +48,9 @@ However if you set assoc param to `true` it will modify value table like this:
 
 Options should be array of tables. Each option should have `text` and `value`. Each option 
 may contain additional elements. `value` may be of any type however `number` or `string` is 
-recommended. **WARNING**: Widget will throw errors if you use complex values with associative mode.
+recommended. 
+
+> **WARNING**: Widget will throw errors if you use complex values with associative mode.
 
 > Note: values should be of the same type across all options
 
