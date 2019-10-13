@@ -1,4 +1,4 @@
-# Component stability: **Beta**
+## Component stability: **Beta**
 
 ## Progress Bar
 ```lua
