@@ -1,5 +1,7 @@
 # Component stability: **Beta**
 
+## TabPanel
+
 StdUi give you ability to create Tab container:
 
 ```lua
@@ -9,10 +11,13 @@ StdUi:TabPanel(parent, width, height, tabs)
 > **Warning:** Your `tabs` object will be modified.
 
 **Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `width` **number** (Optional) - Width of the table
-* `height` **number** (Optional) - Height of the table
-* `tabs` **table** - Tabs definition (format below)
+
+| Argument | Type       | Optional | Description                    |
+|----------|------------|----------|--------------------------------|
+| `parent` | **Frame**  | -        | object that should be a parent |
+| `width`  | **number** | -        | Width of the Tab container     |
+| `height` | **number** | -        | Height of the table            |
+| `tabs`   | **table**  | -        | Tabs definition (format below) |
 
 **Returns:**
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
@@ -65,15 +70,16 @@ You can also provide button but you would need to handle `OnClick` script yourse
 
 Aside from having all `Frame` methods, tab container also has:
 
-* `EnumerateTabs(callback)` - Iterates over all tabs and executes `callback` passing `tab` object to it.
-* `HideAllFrames()` - Hides all tab frames (not buttons)
-* `DrawButtons()` - (Re)draws all tab buttons
-* `DrawFrames()` - (Re)draws tab containers, if they exist, it will just re-anchor them.
-* `Update(tabs)` - Updates table definition (this calls functions `DrawButtons()` and `DrawFrames()`)
-* `GetTabByName(name)` - Returns `tab` object by its name. Making direct modifications to `tab.button` or `tab.frame`
- will have immediate effect on them.
-* `SelectTab(name)` - Programmatically select tab by its name.
-* `GetSelectedTab()` - Returns currently selected tab object
+| Function                  | Returns | Arguments | Description                                                                                                                      |
+|---------------------------|---------|-----------|----------------------------------------------------------------------------------------------------------------------------------|
+| `EnumerateTabs(callback, ...)` | result of callback | function(tab, tabPanel, ...) | Iterates over all tabs and executes `callback` passing `tab` object to it. If callback returns non false value, enumeration is stopped and result is returned         |
+| `HideAllFrames()`         | -       | -         | Hides all tab frames (not buttons)                                                                                               |
+| `DrawButtons()`           | -       | -         | (Re)draws all tab buttons                                                                                                        |
+| `DrawFrames()`            | -       | -         | (Re)draws tab containers, if they exist, it will just reanchor them.                                                             |
+| `Update(tabs)`            | -       | **table** | Updates table definition (this calls functions `DrawButtons()` and `DrawFrames()`)                                               |
+| `GetTabByName(name)`      |         | **string** | Returns `tab` object by its name. Making direct modifications to `tab.button` or `tab.frame` will have immediate effect on them. |
+| `SelectTab(name)`         | -       | **string** | Programmatically select tab by its name.                                                                                         |
+| `GetSelectedTab()`        | **table**       | - | Returns currently selected tab object                                                                                            |
 
 
 ## Demo
