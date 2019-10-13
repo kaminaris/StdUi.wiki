@@ -58,11 +58,12 @@ Builder supports really big amount of widgets you can use including custom funct
 
 Every widget can have those properties:
 
-* `type` - **string** - widget type
-* `column` - **number** - widget column width
-* `order` - **number** - widgets are sorted in rows using this property
-* `init` - **function(widget)** - function to execute at the beginning of initialization
-* `label` - **string** - if you want to have label above widget, use this
+* `key` - **string** - By default, if you append database to `LayoutInfo`, it will set widget value depending on key of widget, use this property to override this behavior, supports nested variables like `'some.db.value'`
+* `type` - **string** - Widget type
+* `column` - **number** - Widget column width
+* `order` - **number** - Widgets are sorted in rows using this property
+* `init` - **function(widget)** - Function to execute at the beginning of initialization
+* `label` - **string** - If you want to have label above widget, use this
 * `initialValue` - **any** - set initial value to widget
 * `onChange` - **function(...)** - function that will be executed when value of widget changes
 * `onValueChanged` - **function(...)** - function that will be executed when value of widget changes **this will unbind widget from database**
@@ -119,3 +120,12 @@ Every widget can have those properties:
 * `vertical` - **boolean** - Set this to true to have vertical tab widget
 * `buttonWidth` - **number** - Toggle button width
 * `buttonHeight` - **number** - Toggle button height
+
+### Custom
+
+* `createFunction` - **function(frame, row, info, dataKey, db)** - Function that allows you to create custom component
+    * `frame` - **Frame** - parent frame
+    * `row` - **EasyLayoutRow** - normally, you don't need to make use of that
+    * `info` - **table** - widget definition, and all the data you passed alongside `createFunction`
+    * `dataKey` - **string** - data key to access within database, so either widget key or key property
+    * `db` - **table** - database object to write values into
