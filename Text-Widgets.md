@@ -1,6 +1,5 @@
-# Component stability: **Beta**
-
 # Text widgets
+## Component stability: **Beta**
 
 Documentation of [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) 
 functions that comes in handy when creating lables. You have 2 actual widgets here:
@@ -45,13 +44,13 @@ local text = StdUi:FontString(frame, 'Some text');
 StdUi:Label(parent, text, size, inherit, width, height)
 ```
 
-**Description**
+### Description
 
 Creates a simple [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString), but with additional 
 arguments provides one-liner for changing font size, and `FontString` width/height. It may also `inherit`
 from existing fonts. It has color set according to `StdUi` configuration.
 
-**Arguments**
+### Arguments
 
 | Argument  | Type           | Optional | Description                                   |
 |-----------|----------------|----------|-----------------------------------------------|
@@ -63,10 +62,11 @@ from existing fonts. It has color set according to `StdUi` configuration.
 | `height`  | **number**     | Y        | Custom height to clip/expand FontString       |
 
 
-**Returns**
+### Returns
+
 * [`FontString`](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString)
 
-**Example**
+### Example
 
 ```lua
 local label = StdUi:Label(frame, 'Some text', 14);
@@ -78,13 +78,13 @@ local label = StdUi:Label(frame, 'Some text', 14);
 StdUi:AddLabel(parent, object, text, labelPosition, labelWidth)
 ```
 
-**Description**
+### Description
 
 Appends label to provided object. Label is then accessible by `object.label`. This is important because
 some of the widgets has `disabled` state. `StdUi` hooks on `Enable` and `Disable` and changes not 
 only the widget itself by also a label. 
 
-**Arguments**
+### Arguments
 
 | Argument        | Type       | Optional | Description                                                          |
 |-----------------|------------|----------|----------------------------------------------------------------------|
@@ -94,10 +94,10 @@ only the widget itself by also a label.
 | `labelPosition` | **string** | -        | Can be one of: `'TOP'`, `'LEFT'`, `'RIGHT'`                          |
 | `labelWidth`    | **number** | Y        | custom font string width                                             |
 
-**Returns**
+### Returns
 * [`FontString`](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString)
 
-**Example**
+### Example
 
 ```lua
 local editBox = StdUi:EditBox(window, 100, 24);
