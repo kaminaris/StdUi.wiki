@@ -1,4 +1,4 @@
-# Component stability: **Beta**
+## Component stability: **Beta**
 
 There are 2 components here:
 
@@ -16,48 +16,50 @@ And 3 methods (for radio buttons):
 StdUi:Checkbox(parent, text, width, height)
 ```
 
-**Description:**
+### Description
 
 Simple checkbox implementation that is styled to fit StdUi. Keep in mind that checkboxes are **complex**
 widgets. Meaning they are recreating functionality by having few children inside themselves. So it is 
 not just one frame
 
-**Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `text` **string** (Optional) - String that will be displayed in the right of checkbox
-* `width` **number** (Optional, default: auto) - Width of the checkbox
-* `height` **number** (Optional, default: 20) - Height of the checkbox
+### Arguments
 
-**Methods:**
+| Argument | Type       | Optional      | Description                                            |
+|----------|------------|---------------|--------------------------------------------------------|
+| `parent` | **Frame**  | -             | Object that should be a parent                         |
+| `text`   | **string** | -             | String that will be displayed in the right of checkbox |
+| `width`  | **number** | Default: auto | Width of the checkbox                                  |
+| `height` | **number** | Default: 20   | Height of the checkbox                                 |
+
+### Named children
+
+| Child                             | Type           | Description                                                                                                                        |
+|-----------------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------|
+| `checkbox.text`                   | **FontString** | font string that is used as checkbox text                                                                                          |
+| `checkbox.target`                 | **Frame**      | frame that is used as tick                                                                                                         |
+| `checkbox.value`                  | **any**        | custom value that has been set using `SetValue()`. You can use this if you wish to bypass `GetValue()` checking state of checkbox. |
+| `checkbox.isChecked`              | **bool**       | variable that holds checkbox state (checked: true, unchecked: false)                                                               |
+| `checkbox.checkedTexture`         | **Texture**    | Texture that is used as normal tick                                                                                                |
+| `checkbox.disabledCheckedTexture` | **Texture**    | Texture that is used as disabled tick                                                                                              |
+
+### Methods
 
 Checkbox has all methods that normal `Button` has plus:
 
-* `GetChecked()` - Returns the state of checkbox (true for checked and false for unchecked)
-* `SetChecked(flag)` - Sets the state of checkbox
-* `SetValue(value)` - Sets the custom value of checkbox
-* `GetValue()` - If checkbox is checked, this function will return the value you have set. 
-If it is unchecked, it will return `nil`.
-* `AutoWidth()` - Special method that will resize your checkbox to make sure text will be one line.
-It is automatically executed if you do not provide `width` in constructor
-* `OnValueChanged(self, state, value)` - Despite its name, it does NOT trigger when value has changed
-but when it checked state has changed. `state` indicates if checkbox is checked. `value` is the 
-current value of checkbox. Override this if you wish to have notification when user clicks on checkbox.
-* `SetText(text)` - Sets the new text on checkbox.
+| Function                             | Returns | Arguments | Description                                                                                                                                                                                                                                                          |
+|--------------------------------------|---------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `GetChecked()`                       | **bolean** | -         | Returns the state of checkbox (true for checked and false for unchecked)                                                                                                                                                                                             |
+| `SetChecked(flag)`                   | -       | **bolean** | Sets the state of checkbox                                                                                                                                                                                                                                           |
+| `SetValue(value)`                    | -       | **any**    | Sets the custom value of checkbox                                                                                                                                                                                                                                    |
+| `GetValue()`                         | **any** | -         | If checkbox is checked, this function will return the value you have set. If it is unchecked, it will return `nil`.                                                                                                                                                  |
+| `AutoWidth()`                        | -       | -         | Special method that will resize your checkbox to make sure text will be one line. It is automatically executed if you do not provide `width` in constructor                                                                                                          |
+| `OnValueChanged(self, state, value)` | -       | CheckBox, **bolean**, **any**          | Despite its name, it does NOT trigger when value has changed but when it checked state has changed. `state` indicates if checkbox is checked. `value` is the current value of checkbox. Override this if you wish to have notification when user clicks on checkbox. |
+| `SetText(text)`                      | -       | **string** | Sets the new text on checkbox.                                                                                                                                                                                                                                       |
 
 > **Warning:** Please do not SetScript `OnClick` because it will break checkbox functionality
 use`OnValueChanged` instead OR `HookScript`
 
-**Named children:**
-
-* `checkbox.text` - **FontString** - font string that is used as checkbox text
-* `checkbox.target` - **Frame** - frame that is used as tick
-* `checkbox.value` - **any** - custom value that has been set using `SetValue()`. You can use this 
-if you wish to bypass `GetValue()` checking state of checkbox.
-* `checkbox.isChecked` - **bool** - variable that holds checkbox state (checked - true, unchecked - false)
-* `checkbox.checkedTexture` - **Texture** - Texture that is used as normal tick
-* `checkbox.disabledCheckedTexture` - **Texture** - Texture that is used as disabled tick
-
-**Returns:**
+### Returns
 * [`Button`](http://wowwiki.wikia.com/wiki/XML/Button)
 
 
@@ -66,7 +68,7 @@ if you wish to bypass `GetValue()` checking state of checkbox.
 StdUi:Radio(parent, text, groupName, width, height)
 ```
 
-**Description:**
+### Description
 
 Radio is essentially **exactly the same as checkbox**. There are only 2 differences:
 
@@ -79,7 +81,7 @@ automatically add this radio to specific radio group. More about radio Groups be
 StdUi:RadioGroup(groupName)
 ```
 
-**Description:**
+### Description
 
 Creates or returns (if it already exists) a radio group. This basically creates a semi-global table that
 is a list of radio buttons which should be **mutually exclusive**. Meaning, click on one radio button
@@ -87,7 +89,7 @@ will automatically deselect other radios in this group.
 
 Technically, **checkboxes can also be added to radio group** which will make them working like radio buttons.
 
-**Returns:**
+### Returns
 
 * Array of [`Button`](http://wowwiki.wikia.com/wiki/XML/Button)
 
@@ -97,7 +99,7 @@ Technically, **checkboxes can also be added to radio group** which will make the
 StdUi:AddToRadioGroup(groupName, frame)
 ```
 
-**Description:**
+### Description
 
 Adds a `Frame` to radio group. Hooks frame `OnClick` script that deselects other frames in this group.  
 There are 2 requirements for frame:
@@ -115,7 +117,7 @@ to create your own checkbox-alike widget.
 StdUi:GetRadioGroupValue(groupName)
 ```
 
-**Description:**
+### Description
 
 Iterates over all frames in radio group. If it finds a selected one, returns it's value.
 If there is none selected or group is empty it will return `nil`
