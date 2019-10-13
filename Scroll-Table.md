@@ -1,29 +1,34 @@
-# Component stability: **Beta**
+## Component stability: **Beta**
 
-# Scroll Table
+## Scroll Table
 
 Scroll Table is a special widget based on [LibScrollingTable](https://www.wowace.com/projects/lib-st).
 
 Code was rewritten and it is **not compatible with original**!
 
-## Initialization
+### Initialization
 ```lua
 local scrollTable = StdUi:ScrollTable(parent, cols, numRows, rowHeight);
 ```
 
-**Description:**
+### Description
 
 Creates a advanced scrolling table that is perfect for tabular data.
 
 ![](https://i.imgur.com/muHRS4j.png)
 
-**Arguments:**
-* `parent` - *Frame* - object that should be a parent of scrolling table
-* `cols` - *table* - Column definition object, explained below
-* `numRows` - *number* - Number of visible rows
-* `rowHeight` - *number* - Height of a row
+### Arguments
 
-**Returns:**
+| Argument    | Type     | Optional | Description                                       |
+|-------------|----------|----------|---------------------------------------------------|
+| `parent`    | **Frame**  | -        | Object that should be a parent of scrolling table |
+| `cols`      | **table**  | -        | Column definition object, explained below         |
+| `numRows`   | **number** | -        | Number of visible rows                            |
+| `rowHeight` | **number** | -        | Height of a row                                   |
+
+
+### Returns
+
 * [`Frame`](http://wowwiki.wikia.com/wiki/XML/Frame)
 
 ## Column definition
@@ -50,32 +55,43 @@ local col = {
 }
 ```
 
-**Possible options:**
+### Possible column options
 
-* `name` - *string* - Header text
-* `width` - *number* - Column width
-* `index` - *string|number* - Data index of cell (row can have either numeric keys or string keys)
-* `format` - *string* - Defines how `ScrollTable` should display cells in this column. Available formats:
-    * `'text'` - cell will be displayed and sorted as string
-    * `'number'` - cell will be displayed and sorted as number
-    * `'money'` - cell will be displayed as colored money string and sorted as number
-    * `'icon'` - cell will be displayed as texture and sorted as string
-    * `function` - cell will execute a custom function that was provided in column definition
-* `align` - *string* (optional) - Align of text in cell, can be one of:
-    * `'LEFT'` (default)
-    * `'RIGHT'`
-    * `'MIDDLE'`
-* `color` - *Color|function* (optional) - Color of text in this column, either of:
-    * `{r = 1, g = 1, b = 1, a = 1}` - Static color
-    * `function color(table, value, rowData, columnData)` - Parameters are:
-        * `table` - *ScrollTable* - Current instance of scrollTable
-        * `value` - *any* - value of cell
-        * `rowData` - *table* - Table with all row data
-        * `columnData` - *table* - Table with all column data
-* `sortable` - *bool* (optional) - If you set this to false, column will not be sortable
-* `compareSort` - *function* (optional) - Custom sorting function for this column. 
-More about it in section below
-* `events` - *table* (optional) - table of custom events
+| Property      | Type                      | Optional | Description                                                                       |
+|---------------|---------------------------|----------|-----------------------------------------------------------------------------------|
+| `name`        | **string**                | -        | Header text                                                                       |
+| `width`       | **number**                | -        | Column width                                                                      |
+| `index`       | **string** or **number**  | -        | Data index of cell (row can have either numeric keys or string keys)              |
+| `format`      | **string**                | -        | Defines how `ScrollTable` should display cells in this column. Available formats: |
+| `align`       | **string**                | Y        | Align of text in cell, can be one of: `'LEFT'` (default), `'RIGHT'`, `'MIDDLE'`   |
+| `color`       | **color** or **function** | Y        | Color of text in this column, either of:                                          |
+| `sortable`    | **boolean**               | Y        | If you set this to false, column will not be sortable                             |
+| `compareSort` | **function**              | Y        | Custom sorting function for this column. More about it in section below           |
+| `events`      | **table**                 | Y        | table of custom events                                                            |
+
+#### Color values
+
+Either static color in following format:
+```lua
+{r = 1, g = 1, b = 1, a = 1}
+```
+
+Or function `color(table, value, rowData, columnData)` with parameters:
+
+| Argument     | Type          | Description                     |
+|--------------|---------------|---------------------------------|
+| `table`      | **ScrollTable** | Current instance of scrollTable |
+| `value`      | **any**         | Value of cell                   |
+| `rowData`    | **table**       | Table with all row data         |
+| `columnData` | **table**       | Table with all column data      |
+
+#### Column Format
+
+* `'text'` - cell will be displayed and sorted as string
+* `'number'` - cell will be displayed and sorted as number
+* `'money'` - cell will be displayed as colored money string and sorted as number
+* `'icon'` - cell will be displayed as texture and sorted as string
+* `function` - cell will execute a custom function that was provided in column definition
 
 ## Table data format
 
@@ -157,16 +173,17 @@ end
 So your function needs to return true if A row is higher than B row in ascending sort mode.
 And reverse in descending mode.
 
-**Arguments:**
+### Custom sort arguments
 
-* `self` - *ScrollTable* - instance of scroll table.
-* `rowA` - *number* - index of row A to compare
-* `rowB` - *number* - index of row B to compare
-* `sortBy` - *number* - index of column that was sort requested (it will be always the same number)
+| Argument | Type          | Description                                                                 |
+|----------|---------------|-----------------------------------------------------------------------------|
+| `self`   | **ScrollTable** | Instance of `ScrollTable`.                                                   |
+| `rowA`   | **number**     | Index of row A to compare                                                   |
+| `rowB`   | **number**      | Index of row B to compare                                                   |
+| `sortBy` | **number**      | Index of column that was sort requested (it will be always the same number) |
 
-## Demo:
 
-**Click to play Video:**
+## Demo
 
 [![Checkbox Demo](https://i.imgur.com/RJPHjgk.png)](https://a.uguu.se/0CNmmlr0MXNw_2018-06-24_17-54-07.mp4 "Checkbox Demo")
 

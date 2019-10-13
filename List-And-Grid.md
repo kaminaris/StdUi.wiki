@@ -199,8 +199,9 @@ end);
 You may find reference in some widgets to `create` and `update` functions. Reason is pretty simple: In WoW you cannot
 remove frames so making them on the fly is not advised.
 
-Create and Update concept is about creating frames if we need more of them BUT only updating if underlying data has 
-changed. This concept also incorporates data binding, meaning we will create as many frames as there is data for them.
+Create and Update concept is about creating frames if we need more of them BUT only updating if number of items did not change.
+If current data is lower than before, we simply hide not needed frames.
+This concept also incorporates data binding, meaning we will create as many frames as there is data for them.
 
 For example, `ObjectList` function iterates over data and fires `create` function if:
 
