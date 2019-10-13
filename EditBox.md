@@ -28,6 +28,7 @@ This is the simplest implementation of [`EditBox`](http://wowwiki.wikia.com/wiki
 | `text`   | **string** | Y        | String that should be as initial value    |
 
 ### Returns
+
 * [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
 
 ### Example
@@ -36,14 +37,17 @@ This is the simplest implementation of [`EditBox`](http://wowwiki.wikia.com/wiki
 local editBox = StdUi:SimpleEditBox(window, 100, 20, 'Initial Text');
 ```
 
+
 ## Search Edit Box
+
 ```lua
 StdUi:SearchEditBox(parent, width, height, placeholderText)
 ```
 
 ### Description
 
-Very similar to simple edit box with few key differences: It has placeholder text and placeholder icon. Placeholder automatically hides when you type something in the editbox. `OnTextChanged` is hooked because of that.
+Very similar to simple edit box with few key differences: It has placeholder text and placeholder icon. 
+Placeholder automatically hides when you type something in the editbox. `OnTextChanged` is hooked because of that.
 
 ### Arguments
 
@@ -78,35 +82,44 @@ StdUi:EditBox(parent, width, height, text, validator)
 
 ### Description
 
-A proper implementation of EditBox with validator. It does have OK button that shows whenever value has changed and is different from last value. Because of that `OnTextChanged`, `OnEnterPressed` hooks are used.
+A proper implementation of EditBox with validator. It does have OK button that shows whenever value has 
+changed and is different from last value. Because of that `OnTextChanged`, `OnEnterPressed` hooks are used.
 
 ### Arguments
-* `parent` **Frame** - object that should be a parent of EditBox
-* `width` **number** (Optional) - Width of the EditBox
-* `height` **number** (Optional) - Height of the EditBox
-* `text` **string** (Optional) - String that should be as initial value
-* `validator` **function** (Optional) - Function that is fired each time value has been confirmed either by clicking OK button or pressing Enter. It has the ability to mark edit box value as Invalid. If you do not provide validator, default one will be used that accepts everything.
 
-**Returns:**
-* [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
+| Argument    | Type         | Optional | Description                                                                                                                                                                                                                                        |
+|-------------|--------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `parent`    | **Frame**    | n        | Object that should be a parent of EditBox                                                                                      |
+| `width`     | **number**   | n        | Width of the EditBox                                                                                                                                                                                                                               |
+| `height`    | **number**   | -        | Height of the EditBox                                                                                                                                                                                                                              |
+| `text`      | **string**   | Y        | String that should be as initial value                                                                                                                                                                                                             |
+| `validator` | **function** | Y        | Function that is fired each time value has been confirmed either by clicking OK button or pressing Enter. It has the ability to mark edit box value as Invalid. If you do not provide validator, default one will be used that accepts everything. |
 
-**Named children:**
+### Named children
 
-* `editBox.isValid` - **bool** - variable that indicates if EditBox value is valid
-* `editBox.isValidated` - **bool** - variable that indicates when EditBox is being currently validated
-* `editBox.button` - **Button** - The 'OK' button itself
+| Child                 | Type       | Description                                                       |
+|-----------------------|------------|-------------------------------------------------------------------|
+| `editBox.isValid`     | **bool**   | Variable that indicates if EditBox value is valid                 |
+| `editBox.isValidated` | **bool**   | Variable that indicates when EditBox is being currently validated |
+| `editBox.button`      | **Button** | The 'OK' button itself                                            |
 
-**Methods**
+### Methods
 
 StdUi adds few additional methods:
 
-* `IsValid()` - **bool** - returns if current value is valid according to validator
-* `Validate()` - Calls the validator and changes value is it is valid
-* `GetValue()` - Gets the current (or last valid) value
-* `SetValue(value)` - Sets the current value
-* `OnValueChanged()`- callback that fires when value has been changed, override this if you wish to get notified whenever value has been changed.
+| Function           | Returns | Arguments | Description                                                  |
+|--------------------|---------|-----------|--------------------------------------------------------------|
+| `IsValid()`        | **boolean** |           | Returns if current value is valid according to validator |
+| `Validate()`       | -       |           | Calls the validator and changes value is it is valid         |
+| `GetValue()`       | **string**  |           | Gets the current (or last valid) value                       |
+| `SetValue(value)`  | -       | **string** | Sets the current value                                       |
+| `OnValueChanged()` |         | widget, newValue | Callback that fires when value has been changed, override this if you wish to get notified whenever value has been changed. |
 
-**Example:**
+### Returns
+
+* [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
+
+### Example
 
 ```lua
 local editBox = StdUi:EditBox(window, 100, 20, 'Some Text');
@@ -117,46 +130,58 @@ local editBox = StdUi:EditBox(window, 100, 20, 'Some Text');
 StdUi:NumericBox(parent, width, height, text, validator)
 ```
 
-**Description:**
+### Description
 
 Very similar to the above EditBox but it only accepts numerical values.
 
-**Arguments:**
-* `parent` **Frame** - object that should be a parent of EditBox
-* `width` **number** (Optional) - Width of the EditBox
-* `height` **number** (Optional) - Height of the EditBox
-* `text` **string** (Optional) - String that should be as initial value
-* `validator` **function** (Optional) - Function that is fired each time value has been confirmed either by clicking OK button or pressing Enter. It has the ability to mark edit box value as Invalid. If you do not provide validator, default one will be used that accepts everything in between minValue and maxValue.
+### Arguments
 
-**Returns:**
+| Argument    | Type         | Optional | Description                                                                                                                                                                                                                                        |
+|-------------|--------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `parent`    | **Frame**    | -        | Object that should be a parent of EditBox         |
+| `width`     | **number**   | -        | Width of the EditBox                                                      |
+| `height`    | **number**   | -        | Height of the EditBox                                        |
+| `text`      | **number**   | Y        | String that should be as initial value                                                                                           |
+| `validator` | **function** | Y        | Function that is fired each time value has been confirmed either by clicking OK button or pressing Enter. It has the ability to mark Editbox value as Invalid. If you do not provide validator, default one will be used that accepts everything. |
+
+### Named children
+
+Check above [EditBox](https://github.com/kaminaris/StdUi/wiki/EditBox#edit-box) for named children, 
+additionaly it has 2 more:
+
+| Child              | Type       | Description               |
+|--------------------|------------|---------------------------|
+| `editBox.minValue` | **number** | minimum value for EditBox |
+| `editBox.maxValue` | **number** | maximum value for EditBox |
+
+### Methods
+
+Check [EditBox](https://github.com/kaminaris/StdUi/wiki/EditBox#edit-box) methods, additionally NumericBox has:
+
+| Function             | Returns | Arguments | Description                                        |
+|----------------------|---------|-----------|----------------------------------------------------|
+| `SetMinValue(value)` |         | **number**  | Sets minimum value for EditBox and validates input |
+| `SetMaxValue(value)` |         | **number**  | Sets maximum value for EditBox and validates input |
+
+
+### Returns
+
 * [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
 
-**Named children:**
-
-Check above [EditBox](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#edit-box) for named children, additionaly it has 2 more:
-
-* `editBox.minValue` - **number** - minimum value for EditBox
-* `editBox.maxValue` - **number** - maximum value for EditBox
-
-**Methods**
-
-Check [EditBox](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#edit-box) methods, additionally NumericBox has:
-
-* `SetMinValue(value)` - Sets minimum value for EditBox and validates input
-* `SetMaxValue(value)` - Sets maximum value for EditBox and validates input
-
-**Example:**
+### Example
 
 ```lua
 local editBox = StdUi:NumericBox(window, 100, 20, 50);
 ```
 
+
 ## Money Box
+
 ```lua
 StdUi:MoneyBox(parent, width, height, text, validator)
 ```
 
-**Description:**
+### Description
 
 Very similar to the above EditBox but it accepts money input such as:
 
@@ -166,30 +191,40 @@ Very similar to the above EditBox but it accepts money input such as:
 * `55g 40c`
 * `55g9990c` - yes it does accept it and convert it to proper value
 
-So as you can see it is very flexible. **Note:** It does return `number` of coppers, not the actual money string.
+So as you can see it is very flexible. 
 
-**Arguments:**
-* `parent` **Frame** - object that should be a parent of EditBox
-* `width` **number** (Optional) - Width of the EditBox
-* `height` **number** (Optional) - Height of the EditBox
-* `text` **string** (Optional) - String that should be as initial value
-* `validator` **function** (Optional) - Function that is fired each time value has been confirmed either by clicking OK button or pressing Enter. It has the ability to mark edit box value as Invalid. If you do not provide validator, default one will be used that accepts a properly formatted money inputs.
+> **Note:** It does return `number` of coppers, not the actual money string.
 
-**Returns:**
+### Arguments
+
+| Argument    | Type         | Optional | Description                                                                                                                                                                                                                                                               |
+|-------------|--------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `parent`    | **Frame**    | -        | object that should be a parent of EditBox                                                                                                                                                                                                                                 |
+| `width`     | **number**   | -        | Width of the EditBox                                                                                                                                                                                                                                                      |
+| `height`    | **number**   | -        | Height of the EditBox                                                                                                                                                                                                                                                     |
+| `text`      | **string**   | Y        | String that should be as initial value                                                                                                                                                                                                                                    |
+| `validator` | **function** | Y        | Function that is fired each time value has been confirmed either by clicking OK button or pressing Enter. It has the ability to mark edit box value as Invalid. If you do not provide validator, default one will be used that accepts a properly formatted money inputs. |
+
+
+### Named children
+
+Check above [EditBox](https://github.com/kaminaris/StdUi/wiki/EditBox#edit-box) for named children, 
+additionaly it has 2 more:
+
+| Child              | Type       | Description               |
+|--------------------|------------|---------------------------|
+| `editBox.minValue` | **number** | minimum value for EditBox |
+| `editBox.maxValue` | **number** | maximum value for EditBox |
+
+### Methods
+
+Check [EditBox](https://github.com/kaminaris/StdUi/wiki/EditBox#edit-box) methods. No additional methods are provided.
+
+### Returns
+
 * [`EditBox`](http://wowwiki.wikia.com/wiki/UIOBJECT_EditBox)
 
-**Named children:**
-
-Check above [EditBox](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#edit-box) for named children, additionaly it has 2 more:
-
-* `editBox.minValue` - **number** - minimum value for EditBox
-* `editBox.maxValue` - **number** - maximum value for EditBox
-
-**Methods**
-
-Check [EditBox](https://github.com/kaminaris/StdUi/wiki/5.-EditBox#edit-box) methods. No additional methods are provided.
-
-**Example:**
+### Example
 
 ```lua
 local editBox = StdUi:MoneyBox(window, 100, 20, '55g 6s 999c');
@@ -200,26 +235,33 @@ local editBox = StdUi:MoneyBox(window, 100, 20, '55g 6s 999c');
 StdUi:MultiLineBox(parent, width, height, text)
 ```
 
-**Description:**
+### Description
 
 Multi line box is a special kind of widget which is a combination of `ScrollFrame` + `EditBox`. As the name suggests, it supports multiple lines of text.
 
-**Arguments:**
-* `parent` **Frame** - object that should be a parent of EditBox
-* `width` **number** (Optional) - Width of the EditBox
-* `height` **number** (Optional) - Height of the EditBox
-* `text` **string** (Optional) - String that should be as initial value
+### Arguments
 
-**Returns:**
-* [`Frame`](http://wowwiki.wikia.com/wiki/UIOBJECT_Frame) - Frame that is a parent for whole `EditBox` and `ScrollFrame`. Use it to make your anchors.
+| Argument | Type       | Optional | Description                               |
+|----------|------------|----------|-------------------------------------------|
+| `parent` | **Frame**  | -        | object that should be a parent of EditBox |
+| `width`  | **number** | -        | Width of the EditBox                      |
+| `height` | **number** | -        | Height of the EditBox                     |
+| `text`   | **string** | Y        | String that should be as initial value    |
 
-**Named children:**
+### Named children
 
-* `editBox.scrollFrame` - **ScrollFrame** - ScrollFrame that has `EditBox` in it
+| Child                 | Type            | Description                          |
+|-----------------------|-----------------|--------------------------------------|
+| `editBox.scrollFrame` | **ScrollFrame** | ScrollFrame that has `EditBox` in it |
+
 
 From a `scrollFrame` you can actually get to its `ScrollBar` if needed.
 
-**Example:**
+### Returns
+
+* [`Frame`](http://wowwiki.wikia.com/wiki/UIOBJECT_Frame) - Frame that is a parent for whole `EditBox` and `ScrollFrame`. Use it to make your anchors.
+
+### Example
 
 ```lua
 local widget = StdUi:MultiLineBox(window, 200, 106, 'test');
