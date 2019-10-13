@@ -77,7 +77,7 @@ Aside from having all `Frame` methods, tab container also has:
 | `DrawButtons()`           | -       | -         | (Re)draws all tab buttons                                                                                                        |
 | `DrawFrames()`            | -       | -         | (Re)draws tab containers, if they exist, it will just reanchor them.                                                             |
 | `Update(tabs)`            | -       | **table** | Updates table definition (this calls functions `DrawButtons()` and `DrawFrames()`)                                               |
-| `GetTabByName(name)`      |         | **string** | Returns `tab` object by its name. Making direct modifications to `tab.button` or `tab.frame` will have immediate effect on them. |
+| `GetTabByName(name)`      | **table** | **string** | Returns `tab` object by its name. Making direct modifications to `tab.button` or `tab.frame` will have immediate effect on them. |
 | `SelectTab(name)`         | -       | **string** | Programmatically select tab by its name.                                                                                         |
 | `GetSelectedTab()`        | **table**       | - | Returns currently selected tab object                                                                                            |
 
