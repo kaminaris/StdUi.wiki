@@ -1,4 +1,3 @@
-# Text widgets
 ## Component stability: **Beta**
 
 Documentation of [FontString](http://wowwiki.wikia.com/wiki/UIOBJECT_FontString) 
