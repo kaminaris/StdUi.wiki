@@ -31,7 +31,8 @@
 1. [Methods and Validators](https://github.com/kaminaris/StdUi/wiki/Methods-and-Validators)
 1. [Positioning](https://github.com/kaminaris/StdUi/wiki/Positioning)
 1. [List and Grid](https://github.com/kaminaris/StdUi/wiki/List-And-Grid)
-1. [Automatic Layout](https://github.com/kaminaris/StdUi/wiki/Automatic-Layout)
+1. [Easy Layout](https://github.com/kaminaris/StdUi/wiki/Automatic-Layout)
+1. [Layout Builder](https://github.com/kaminaris/StdUi/wiki/Layout-Builder)
 
 ## Misc
 
