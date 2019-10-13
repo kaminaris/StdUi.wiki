@@ -5,36 +5,47 @@
 StdUi:ProgressBar(parent, width, height, vertical)
 ```
 
-**Description:**
+### Description
 
 Progress Bar is actually blizzard [`StatusBar`](http://wowwiki.wikia.com/wiki/Widget_API#StatusBar) which has additional features. Keep in mind that widget will not be visible if you will not provide width and height, it has no defaults.
 
-**Arguments:**
-* `parent` **Frame** - object that should be a parent
-* `width` **number** (Optional) - Width of the progress bar
-* `height` **number** (Optional) - Height of the progress bar
-* `vertical` **bool** (Optional) - Indicates if progress bar should be vertical (default: `false` - horizontal);
+### Arguments
 
-**Returns:**
+| Argument   | Type       | Optional | Description                                                                  |
+|------------|------------|----------|------------------------------------------------------------------------------|
+| `parent`   | **Frame**  | -        | Object that should be a parent                                               |
+| `width`    | **number** | -        | Width of the progress bar                                                    |
+| `height`   | **number** | -        | Height of the progress bar                                                   |
+| `vertical` | **bool**   | Default: false        | Indicates if progress bar should be vertical (default horizontal) |
+
+### Named children
+
+| Child                 | Type           | Description                                   |
+|-----------------------|----------------|-----------------------------------------------|
+| `progressBar.text`    | **FontString** | Font string that is used as progress bar text |
+| `progressBar.texture` | **Texture**    | Texture that is used as bar                   |
+
+### Returns
+
 * [`StatusBar`](http://wowwiki.wikia.com/wiki/Widget_API#StatusBar)
 
-**Named children:**
-
-* `progressBar.text` - **FontString** - Font string that is used as progress bar text
-* `progressBar.texture` - **Texture** - Texture that is used as bar
-
-**Example:**
+### Example
 
 ```lua
 local progressBar = StdUi:ProgressBar(window, 200, 20);
 ```
 
-**Methods:**
+### Methods
 
 StdUi adds 2 custom methods to this object
 
-* `GetPercentageValue()` - returns value in percentage, not rounded
-* `TextUpdate(min, max, value)` - returns formatted text to display on progress bar, override this if you wish to display custom text like this:
+| Function                      | Returns | Arguments | Description                                                                                                    |
+|-------------------------------|---------|-----------|----------------------------------------------------------------------------------------------------------------|
+| `GetPercentageValue()`        | **number** | -         | returns value in percentage, not rounded                                                                       |
+| `TextUpdate(min, max, value)` | -        | **number**, **number**, **number** | returns formatted text to display on progress bar,  |
+
+Override `TextUpdate` this if you wish to display custom text like this:
+
 ```lua
 progressBar.TextUpdate = function(self, min, max, value) -- custom text, self is instance of progress bar
    return min .. ' - ' .. max .. ' (' .. value .. ')';
@@ -43,26 +54,31 @@ end;
 
 In addition it has all `StatusBar` methods:
 
-* `GetMinMaxValues()` - Get the current bounds of the bar.
-* `GetOrientation()`
-* `GetStatusBarColor()`
-* `GetStatusBarTexture()` - Returns the texture object for the bar
-* `GetValue()` - Get the current value of the bar.
-* `SetMinMaxValues(min, max)` - Set the bounds of the bar.
-* `SetOrientation(orientation)` - 'HORIZONTAL' or 'VERTICAL'.
-* `SetStatusBarColor(r, g, b[, alpha])` - Set the color of the bar.
-* `SetStatusBarTexture('file' or texture[,'layer'])` - Sets the texture of the bar.
-* `SetValue(value)` - Set the value of the bar.
+| Function                                           |  Description                            |
+|----------------------------------------------------|---------------------------------------|
+| `GetMinMaxValues()`                                | Get the current bounds of the bar.     |
+| `GetOrientation()`                                 | 'HORIZONTAL' or 'VERTICAL'             |
+| `GetStatusBarColor()`                              |                                        |
+| `GetStatusBarTexture()`                            | Returns the texture object for the bar |
+| `GetValue()`                                       | Get the current value of the bar.      |
+| `SetMinMaxValues(min, max)`                        | Set the bounds of the bar.             |
+| `SetOrientation(orientation)`                      | 'HORIZONTAL' or 'VERTICAL'.            |
+| `SetStatusBarColor(r, g, b[, alpha])`              | Set the color of the bar.              |
+| `SetStatusBarTexture('file' or texture[,'layer'])` | Sets the texture of the bar.           |
+| `SetValue(value)`                                  | Set the value of the bar.              |
+
 
 It also inherits from Frame, so for rest of the methods check: [Here](https://github.com/kaminaris/StdUi/wiki/Frame-Methods)
 
-**Events**
+### Events
 
-* `OnValueChanged(value)`
+* `OnValueChanged(self, value)`
 
-**Warning**: By default progress bar is already hooked on `OnValueChanged` script handler. So if you plan to override it. Make sure to update text yourself.
+> **Warning**: By default progress bar is already hooked on `OnValueChanged` script handler. 
+So if you plan to override it. Make sure to update text yourself.
 
-Other than that, `StatusBar` inherits from `Frame` so it has all event handlers from it. You can check list: [Here](https://github.com/kaminaris/StdUi/wiki/Frame-Script-Handlers).
+Other than that, `StatusBar` inherits from `Frame` so it has all event handlers from it. 
+You can check list: [Here](https://github.com/kaminaris/StdUi/wiki/Frame-Script-Handlers).
 
 ## Demo
 
