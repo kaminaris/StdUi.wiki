@@ -1,11 +1,11 @@
-# Component stability: **Beta**
+## Component stability: **Beta**
 
 ## Dropdown
 ```lua
 StdUi:Dropdown(parent, width, height, options, value, multi, assoc)
 ```
 
-**Description:**
+### Description
 > Note: Depends on **Button**, **Scroll** Widgets
 
 Dropdown component is similar to HTML select element. It is nowhere near as complex as 
@@ -16,16 +16,19 @@ menus but does pretty poor job as simple select.
 Main body of select is a `Button` and list of option is `FauxScrollFrame`. Unlike 
 HTML select, option list will always match select width.
 
-**Arguments:**
-* `parent` - *Frame* - object that should be a parent
-* `width` - *number* (Optional) - Width of the panel
-* `height` - *number* (Optional) - Height of the panel
-* `options` - *table* - List of elements
-* `value` - *any* - Initial value of Dropdown
-* `multi` - *bool* - If you set this to true, dropdown will behave like multiselect
-* `assoc` - *bool* - If you use multiselect, this will turn dropdown to work with associative array mode instead of normal arrya:
+### Arguments
 
-**Associative array mode:**
+| Argument  | Type       | Optional       | Description                                                                                                 |
+|-----------|------------|----------------|-------------------------------------------------------------------------------------------------------------|
+| `parent`  | **Frame**  | -              | Object that should be a parent                                                                              |
+| `width`   | **number** | -              | Width of the panel                                                                                          |
+| `height`  | **number** | -              | Height of the panel                                                                                         |
+| `options` | **table**  | Y              | List of elements                                                                                            |
+| `value`   | **any**    | Y              | Initial value of Dropdown                                                                                   |
+| `multi`   | **bool**   | Default: false | If you set this to true, dropdown will behave like multiselect                                              |
+| `assoc`   | **bool**   | Default: false | If you use multiselect, this will turn dropdown to work with associative array mode instead of normal array |
+
+### Associative array mode
 
 Normally dropdown sets value to something like this:
 ```lua
@@ -37,10 +40,11 @@ However if you set assoc param to `true` it will modify value table like this:
 { [1] = true, [2] = true, [3] = false, [4] = false, [5] = false, [6] = true }
 ```
 
-**Returns:**
+### Returns
+
 * [`Button`](http://wowwiki.wikia.com/wiki/XML/Button)
 
-**Options format:**
+### Options format
 
 Options should be array of tables. Each option should have `text` and `value`. Each option 
 may contain additional elements. `value` may be of any type however `number` or `string` is 
@@ -55,7 +59,7 @@ local items = {
 };
 ```
 
-**Value:**
+### Value
 
 If dropdown is in single select mode. Value will be exactly what you put in options.
 For multiselects, value is array of toggled values ex:
@@ -63,34 +67,41 @@ For multiselects, value is array of toggled values ex:
 local val = {1, 2, 3, 6};
 ```
 
-**Methods:**
+For associative array mode:
+```lua
+local val = { [1] = true, [2] = true, [3] = true, [4] = false, [5] = false, [6] = true }
+```
 
-* `ShowOptions()` - Shows the option frame
-* `HideOptions()` - Hides the option frame
-* `ToggleOptions()` - Toggles the option frame
-* `SetPlaceholder(placeholderText)` - Sets the placeholder text, a text that should be show
-when there is nothing selected
-* `ToggleValue(value, state)` - Toggles the value of multiselect - only works if `multi` was 
-set to true. `state` a boolean value indicates if value is selected or not
-* `SetOptions(options)` - Sets the options table
-* `SetValue(value, text)` - Sets the `value` of Dropdown, `text` is optional to text to display.
-* `GetValue()` - Gets the current value of Dropdown
-* `FindValueText(value)` - Finds the text of any value withing options table. If placeholder was
-set and value does not match anything from options, placeholder text will be returned.
+### Methods
 
-**Named children:**
+| Function                          | Returns | Arguments | Description                                                                                                                                                  |
+|-----------------------------------|---------|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ShowOptions()`                   | -       | -          | Shows the option frame                                                                                                                                       |
+| `HideOptions()`                   | -       | -          | Hides the option frame                                                                                                                                       |
+| `ToggleOptions()`                 | -       | -          | Toggles the option frame                                                                                                                                     |
+| `SetPlaceholder(placeholderText)` | -       | **string** | Sets the placeholder text, a text that should be show when there is nothing selected                                                                         |
+| `ToggleValue(value, state)`       | -       | **any**, **boolean** | Toggles the value of multiselect, only works if `multi` was set to true. `state` a boolean value indicates if value is selected or not                       |
+| `SetOptions(options)`             | -       | **table**          | Sets the options table                                                                                                                                       |
+| `SetValue(value, text)`           | -       | **any**, **string**          | Sets the `value` of Dropdown, `text` is optional to text to display.                                                                                         |
+| `GetValue()`                      | **any** |           | Gets the current value of Dropdown                                                                                                                           |
+| `FindValueText(value)`            | **string** |           | Finds the text of any value withing options table. If placeholder was set and value does not match anything from options, placeholder text will be returned. |
 
-* `dropdown.multi` - *bool* - Read only, indicates if dropdown is in multiselect mode
-* `dropdown.assoc` - *bool* - indicates if dropdown is in associative mode, does nothing if dropdown is not multiselet
-* `dropdown.text` - *FontString* - font string that is used as dropdown text
-* `dropdown.dropTex` - *Texture* - Arrow Texture on the right of dropdown
-* `dropdown.options` - *table* - Table of options
-* `dropdown.optsFrame` - *Texture* - options FauxScrollFrame object
-* `dropdown.optsFrame.scrollChild` - *Frame* - Scroll Child frame (it holds all option buttons)
-* `dropdown.optsFrame.scrollChild.items` - *table* - Table of all option buttons
+### Named children
+
+| Child                                  | Type         | Description                                                                              |
+|----------------------------------------|--------------|------------------------------------------------------------------------------------------|
+| `dropdown.multi`                       | *bool*       | Read only, indicates if dropdown is in multiselect mode                                  |
+| `dropdown.assoc`                       | *bool*       | Indicates if dropdown is in associative mode, does nothing if dropdown is not multiselet |
+| `dropdown.text`                        | *FontString* | `FontString` that is used as dropdown text                                                |
+| `dropdown.dropTex`                     | *Texture*    | Arrow `Texture` on the right of dropdown                                                   |
+| `dropdown.options`                     | *table*      | Table of options                                                                         |
+| `dropdown.optsFrame`                   | *Texture*    | Options FauxScrollFrame object                                                           |
+| `dropdown.optsFrame.scrollChild`       | *Frame*      | Scroll Child frame (it holds all option buttons)                                         |
+| `dropdown.optsFrame.scrollChild.items` | *table*      | Table of all option buttons                                                              |
+
 
 Because `optsFrame` is a `FauxScrollFrame` widget, please refer: 
-[Here](https://github.com/kaminaris/StdUi/wiki/9.-Scroll-Widgets) for a detailed information.
+[Here](https://github.com/kaminaris/StdUi/wiki/Scroll-Frames) for a detailed information.
 
 ## Demo
 
